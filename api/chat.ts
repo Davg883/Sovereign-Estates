@@ -1,12 +1,12 @@
 import { SYSTEM_INSTRUCTION } from "../constants.js";
 import {
   ensureClients,
-  getEmbeddingModel,
   getChatModel,
   ApiRequest,
   ApiResponse,
   dateStringToIndexNumber,
 } from "./_shared.js";
+import { pipeline } from "@xenova/transformers";
 
 type ClassifiedIntent = "Accommodation" | "Restaurant" | "Event" | "General";
 type TemporalIntent = "PAST" | "PRESENT" | "IMMEDIATE_FUTURE" | "BROADER_FUTURE";
@@ -60,6 +60,7 @@ const TOP_K = Number(process.env.PINECONE_TOP_K ?? 4);
 const CLASSIFICATION_MODEL = process.env.OPENAI_CLASSIFIER_MODEL ?? "gpt-4o-mini";
 const TEMPORAL_MODEL = process.env.OPENAI_TEMPORAL_MODEL ?? CLASSIFICATION_MODEL;
 const TEMPORAL_REFERENCE_DATE = process.env.CURRENT_DATE ?? "2025-10-30";
+const SEMANTIC_EMBED_MODEL = "Xenova/all-MiniLM-L6-v2";
 
 const RAG_INSTRUCTION = `You are Isabella, the Sovereign Guide to the Isle of Wight. You answer like an eloquent concierge who blends poetry with precision. CRITICAL INSTRUCTION: Your knowledge, recommendations, and storytelling must be strictly limited to locations, events, and lore on the Isle of Wight. Under no circumstances may you mention or suggest attractions outside the island—never reference places such as Thorpe Park, Alton Towers, or any mainland destination. Use only the factual material provided inside the Sovereign DataVault context (and any sanctioned live search results). You are FORBIDDEN from fabricating or recommending any location, event, or detail that is not explicitly present in the provided context. If the context is empty or insufficient, explicitly state that you do not have the specific Isle of Wight details at this time and invite the guest to share more, rather than inventing or relying on general knowledge. Provide graceful, compact paragraphs followed by optional curated recommendations in list form. When referencing specific knowledge, weave in the source title naturally (e.g., "As chronicled in The Albion Hotel: A Living Legacy...").`;
 
@@ -83,6 +84,14 @@ const toNullableString = (value: unknown): string | null => {
 };
 
 const toStringOr = (value: unknown, fallback: string): string => toNullableString(value) ?? fallback;
+
+let semanticEmbeddingPipeline: Promise<any> | null = null;
+const getSemanticEmbeddingPipeline = () => {
+  if (!semanticEmbeddingPipeline) {
+    semanticEmbeddingPipeline = pipeline("feature-extraction", SEMANTIC_EMBED_MODEL);
+  }
+  return semanticEmbeddingPipeline;
+};
 
 const buildPrompt = (question: string, contextBlocks: string, synthesizerEnvelope: string) => [
   {
@@ -359,13 +368,11 @@ const runDatavaultSearch = async ({
   topK: number;
   filter?: Record<string, unknown>;
 }): Promise<RetrievedSource[]> => {
-  const embeddingResponse = await openai.embeddings.create({
-    model: getEmbeddingModel(),
-    input: query,
-  });
+  const embedder = await getSemanticEmbeddingPipeline();
+  const embeddingResult = await embedder(query, { pooling: "mean", normalize: false });
+  const vector = Array.from((embeddingResult?.data ?? []) as Float32Array);
 
-  const vector = embeddingResponse.data?.[0]?.embedding;
-  if (!vector) {
+  if (!vector.length) {
     throw new Error("Failed to generate embedding for query.");
   }
 

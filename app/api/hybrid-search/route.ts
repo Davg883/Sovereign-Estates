@@ -18,7 +18,7 @@ import {
   LoreContextSnippet,
 } from '@/lib/types';
 import { ensureClients, ensurePineconeClient } from '@/api/_shared';
-import { fetchMinimalPlaceDetails, getNavigationDeepLink, getStaticMapUrl } from '@/services/placesService';
+import { getNavigationDeepLink } from '@/services/placesService';
 
 const hybridSearchSchema = z.object({
   query: z.string().min(3, 'Please provide a longer description for Isabella.'),
@@ -55,6 +55,33 @@ const ensureLoreIndex = () => {
     loreIndex = client.index(LORE_INDEX_NAME);
   }
   return loreIndex;
+};
+
+const buildStaticMapUrl = (coordinates: Array<{ lat: number; lng: number }>) => {
+  if (!coordinates.length) {
+    return undefined;
+  }
+
+  const apiKey = process.env.GOOGLE_MAPS_API_KEY ?? '';
+  const markers = coordinates
+    .map(({ lat, lng }) => `${lat},${lng}`)
+    .slice(0, 10) // limit to prevent overly long URLs
+    .join('|');
+
+  const params = new URLSearchParams({
+    size: '600x400',
+    maptype: 'roadmap',
+  });
+
+  if (markers) {
+    params.append('markers', markers);
+  }
+
+  if (apiKey) {
+    params.append('key', apiKey);
+  }
+
+  return `https://maps.googleapis.com/maps/api/staticmap?${params.toString()}`;
 };
 
 const parseIntent = async (query: string): Promise<IntentPayload> => {
@@ -136,14 +163,13 @@ const fetchLiveData = async (placeId: string | null | undefined) => {
     };
   }
 
-  const details = await fetchMinimalPlaceDetails(placeId);
   return {
-    businessStatus: details?.businessStatus ?? 'UNKNOWN',
+    businessStatus: 'UNKNOWN',
     openingHours: {
-      openNow: details?.openingHours?.openNow ?? false,
-      weekdayDescriptions: details?.openingHours?.weekdayDescriptions ?? [],
+      openNow: false,
+      weekdayDescriptions: [],
     },
-    rating: details?.rating ?? null,
+    rating: null,
     userRatingCount: null,
   };
 };
@@ -308,7 +334,6 @@ export async function POST(request: NextRequest) {
           record.location.coordinates.lat,
           record.location.coordinates.lng,
           record.location.name ?? undefined,
-          record.location.placeId ?? undefined,
         ),
       })),
     );
@@ -345,9 +370,7 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  const mapUrl = enrichedResults.length
-    ? getStaticMapUrl(enrichedResults.map((r) => r.location.coordinates))
-    : undefined;
+  const mapUrl = buildStaticMapUrl(enrichedResults.map((r) => r.location.coordinates));
 
   const responsePayload: HybridSearchResponse = {
     results: enrichedResults,

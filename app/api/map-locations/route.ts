@@ -94,10 +94,48 @@ const mockLocationsPayload: MockCompositeLocation[] = [
   },
 ];
 
+const DATA_PIPELINE_URL = process.env.MAP_LOCATIONS_SOURCE_URL ?? null;
+
+const coerceCompositeLocations = (input: unknown): MockCompositeLocation[] | null => {
+  if (!input) {
+    return null;
+  }
+  if (Array.isArray(input)) {
+    return input as MockCompositeLocation[];
+  }
+  if (typeof input === 'object' && Array.isArray((input as any).locations)) {
+    return (input as any).locations as MockCompositeLocation[];
+  }
+  return null;
+};
+
 export async function GET() {
   console.log(`[API TRACE] /api/map-locations HIT. Returning ${mockLocationsPayload.length} records.`);
 
-  const sanitizedLocations = mockLocationsPayload.map((location) => ({
+  let sourceLocations = mockLocationsPayload;
+
+  if (DATA_PIPELINE_URL) {
+    try {
+      const response = await fetch(DATA_PIPELINE_URL, { cache: 'no-store' });
+      const rawText = await response.text();
+      try {
+        const parsed = JSON.parse(rawText);
+        const resolved = coerceCompositeLocations(parsed);
+        if (resolved) {
+          sourceLocations = resolved;
+        } else {
+          console.warn('[API TRACE] Remote payload shape unexpected; falling back to mock data.');
+        }
+      } catch (parseError) {
+        console.error(`[FATAL JSON PARSE] Server returned invalid JSON. Snippet: ${rawText.substring(0, 200)}...`);
+        throw new Error('Data pipeline corruption: Received unparsable response.');
+      }
+    } catch (error) {
+      console.error('[API TRACE] Failed to fetch remote locations payload:', error);
+    }
+  }
+
+  const sanitizedLocations = sourceLocations.map((location) => ({
     ...location,
     entries: location.entries.map((entry) => {
       const associatedPlaceIds: string[] = Array.isArray(entry.associatedPlaceIds)

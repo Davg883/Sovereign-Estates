@@ -39,6 +39,32 @@ const RETRY_CONFIG = {
 const sleep = (ms: number): Promise<void> => 
   new Promise(resolve => setTimeout(resolve, ms));
 
+export interface AutocompleteSuggestion {
+  description: string;
+  placeId: string;
+}
+
+export const fetchAutocompleteSuggestions = async (query: string): Promise<AutocompleteSuggestion[]> => {
+  console.warn('[Places Service] fetchAutocompleteSuggestions is using a placeholder implementation.');
+  return [];
+};
+
+export const fetchMinimalPlaceDetails = async (
+  placeId: string,
+): Promise<{
+  businessStatus?: string;
+  openingHours?: { openNow?: boolean; weekdayDescriptions?: string[] };
+  rating?: number;
+}> => {
+  console.warn('[Places Service] fetchMinimalPlaceDetails is using a placeholder implementation.');
+  const details = await fetchPlaceDetails(placeId);
+  return {
+    businessStatus: details?.currentOpeningHours?.openNow ? 'OPERATIONAL' : 'UNKNOWN',
+    openingHours: details?.currentOpeningHours,
+    rating: details?.rating,
+  };
+};
+
 /**
  * Fetch place details via backend proxy with retry logic
  * Avoids CORS issues by routing through our API
@@ -172,8 +198,9 @@ export interface RouteDetails {
       latLng: {
         latitude: number;
         longitude: number;
-      };
-    };
+  };
+};
+
     endLocation: {
       latLng: {
         latitude: number;

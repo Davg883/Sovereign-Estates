@@ -10,6 +10,10 @@ export interface DataVaultSource {
   summary: string | null;
   source: string | null;
   score: number | null;
+  startDate?: string | null;
+  endDate?: string | null;
+  startTime?: string | null;
+  endTime?: string | null;
 }
 
 export enum Sender {
