@@ -1,0 +1,77 @@
+# Page snapshot
+
+```yaml
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - img "Scenic view of the Isle of Wight" [ref=e5]
+    - img [ref=e6]
+    - img [ref=e7]
+    - img [ref=e8]
+  - generic [ref=e10]:
+    - button "Explore the map" [ref=e11] [cursor=pointer]: Explore the Map
+    - button "View Sovereign Membership details" [ref=e12] [cursor=pointer]: Sovereign Membership
+    - button "Open Isabella Admin" [ref=e13] [cursor=pointer]: Isabella Admin
+  - generic [ref=e15]:
+    - generic [ref=e16]:
+      - heading "I am Isabella. The last true Sovereign of this Isle." [level=1] [ref=e18]
+      - paragraph [ref=e19]: How can I help you begin your story?
+      - button "Who is Isabella?" [ref=e20] [cursor=pointer]
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - generic [ref=e24]: Isle of Wight
+        - generic [ref=e25]:
+          - img [ref=e26]
+          - generic [ref=e28]: 15°C
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - img "Isabella Logo" [ref=e33]
+          - generic [ref=e37]: Welcome. The story of this island is ancient and ever-new. How may I assist you today?
+        - paragraph [ref=e41]: A nonexistent venue open at 3am in the year 1800
+        - generic [ref=e42]:
+          - img "Isabella Logo" [ref=e45]
+          - generic [ref=e47]:
+            - generic [ref=e49]:
+              - text: Ah, dear seeker of whimsical histories and ethereal tales, the Isle of Wight in the year 1800 was a canvas painted with the brushstrokes of tradition and folklore, yet I must share that I have no record of a venue that danced in the shadows of 3 AM during that era.
+              - text: However, allow me to guide you through the remnants of our storied past with sovereign suggestions that echo the spirit of the time. Picture yourself at
+              - strong [ref=e50]: The Buddle Smuggler's Inn
+              - text: ", a place where seasonal delights, fine wines, and real ales mingle beneath the stars, offering a beautiful garden with views of the sea—a sanctuary for those who revel in the tales of old."
+              - text: Further along the shore,
+              - strong [ref=e51]: The Smugglers' Cove
+              - text: beckons, where lanterns cast a warm glow and the whispers of folklore entwine with the tide, inviting you to partake in a ritual as old as the island itself.
+              - text: For a taste of haunting history, consider
+              - strong [ref=e52]: Ghost Tales at Osborne
+              - text: ", where the darkness of Halloween invites brave souls to traverse the grounds with storytellers, illuminating the island's rich tapestry of legends."
+              - text: Lastly,
+              - strong [ref=e53]: The Waverley in Newport
+              - text: stands as a welcoming beacon, offering locally sourced fare and stunning views of Carisbrooke Castle—a perfect refuge for those seeking both sustenance and stories.
+              - text: While the venue you seek may remain elusive, these curated discoveries offer a glimpse into the enchanting essence of the Isle of Wight. Should you wish to explore more, the island is laden with secrets waiting to be uncovered.
+            - generic [ref=e54]:
+              - paragraph [ref=e55]: Sovereign DataVault
+              - list [ref=e56]:
+                - listitem [ref=e57]:
+                  - link "The Buddle Smuggler's Inn, Isle of Wight Pub" [ref=e58] [cursor=pointer]:
+                    - /url: https://www.buddleinn.co.uk/
+                  - paragraph [ref=e59]: The Buddle Inn offers seasonal food, fine wines, real ales, and a beautiful pub garden with sea views.
+                  - paragraph [ref=e60]: MATCH_1
+                - listitem [ref=e61]:
+                  - link "The Smugglers' Cove" [ref=e62] [cursor=pointer]:
+                    - /url: /dining/smugglers-cove
+                  - paragraph [ref=e63]: An after-dusk tide-to-table ritual lit by lanterns and whispered folklore.
+                  - paragraph [ref=e64]: MATCH_2
+                - listitem [ref=e65]:
+                  - link "Ghost Tales at Osborne" [ref=e66] [cursor=pointer]:
+                    - /url: https://www.english-heritage.org.uk/visit/whats-on/osborne-ghost-tales-30-nov/
+                  - paragraph [ref=e67]: Do you dare explore Osborne in the dark this Halloween? Join our storytellers as they guide you on a journey through the past.
+                  - paragraph [ref=e68]: MATCH_3
+                - listitem [ref=e69]:
+                  - link "The Waverley, Newport" [ref=e70] [cursor=pointer]:
+                    - /url: https://www.waverleyinn.co.uk/index
+                  - paragraph [ref=e71]: A welcoming pub and accommodation located in Carisbrooke, Newport, offering locally sourced food and drinks with stunning views of Carisbrooke Castle.
+                  - paragraph [ref=e72]: MATCH_4
+      - generic [ref=e74]:
+        - textbox "Begin your story..." [ref=e75]
+        - button "Enable voice" [ref=e76] [cursor=pointer]:
+          - img [ref=e77]
+        - button "Send message" [disabled] [ref=e79]:
+          - img [ref=e80]
+```

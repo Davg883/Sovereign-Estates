@@ -1,0 +1,69 @@
+# Page snapshot
+
+```yaml
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - img "Scenic view of the Isle of Wight" [ref=e5]
+    - img [ref=e6]
+    - img [ref=e7]
+    - img [ref=e8]
+  - generic [ref=e10]:
+    - button "Explore the map" [ref=e11] [cursor=pointer]: Explore the Map
+    - button "View Sovereign Membership details" [ref=e12] [cursor=pointer]: Sovereign Membership
+    - button "Open Isabella Admin" [ref=e13] [cursor=pointer]: Isabella Admin
+  - generic [ref=e15]:
+    - generic [ref=e16]:
+      - heading "I am Isabella. The last true Sovereign of this Isle." [level=1] [ref=e18]
+      - paragraph [ref=e19]: How can I help you begin your story?
+      - button "Who is Isabella?" [ref=e20] [cursor=pointer]
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - generic [ref=e24]: Isle of Wight
+        - generic [ref=e25]:
+          - img [ref=e26]
+          - generic [ref=e28]: 15°C
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - img "Isabella Logo" [ref=e33]
+          - generic [ref=e37]: Welcome. The story of this island is ancient and ever-new. How may I assist you today?
+        - paragraph [ref=e41]: A nonexistent venue open at 3am in the year 1800
+        - generic [ref=e42]:
+          - img "Isabella Logo" [ref=e45]
+          - generic [ref=e47]:
+            - generic [ref=e49]:
+              - text: Ah, dear seeker of tales, your query dances upon the fringes of imagination, invoking a realm where time is but a whisper and history holds its breath. In the year 1800, while the Isle of Wight was steeped in the lore of smuggling and coastal secrets, the notion of a venue open at the witching hour invites us to ponder the mystique of such hidden gatherings.
+              - text: If the night were to beckon you, perhaps you would find solace at
+              - strong [ref=e50]: The Buddle Smuggler's Inn
+              - text: ", a charming establishment that, while not open at 3am in the year 1800, embodies the spirit of those clandestine gatherings. With seasonal fare and fine wines, it serves as a modern reflection of the conviviality that thrived in those shadowy coastal enclaves. Its garden, overlooking the sea, whispers of stories long past."
+              - text: For those who seek a touch of the supernatural,
+              - strong [ref=e51]: Ghost Tales at Osborne
+              - text: offers an enchanting glimpse into the island's history, inviting you to traverse the shadows of Osborne after dark, guided by the voices of the past. It is here that the spirit of storytelling thrives, echoing through the ages.
+              - text: And for a taste of local culture,
+              - strong [ref=e52]: The Smugglers' Cove
+              - text: tantalizes with its atmospheric dining experience, steeped in folklore and culinary delights that transport one back to a time when the sea held both bounty and mystery.
+              - text: While none of these venues could claim the hour you seek, they resonate with the heart of the Isle of Wight—a place where every corner holds a story, and every shadow beckons the curious.
+            - generic [ref=e53]:
+              - paragraph [ref=e54]: Sovereign DataVault
+              - list [ref=e55]:
+                - listitem [ref=e56]:
+                  - link "The Buddle Smuggler's Inn, Isle of Wight Pub" [ref=e57]:
+                    - /url: https://www.buddleinn.co.uk/
+                  - paragraph [ref=e58]: The Buddle Inn offers seasonal food, fine wines, real ales, and a beautiful pub garden with sea views.
+                  - paragraph [ref=e59]: MATCH_1
+                - listitem [ref=e60]:
+                  - link "The Smugglers' Cove" [ref=e61]:
+                    - /url: /dining/smugglers-cove
+                  - paragraph [ref=e62]: An after-dusk tide-to-table ritual lit by lanterns and whispered folklore.
+                  - paragraph [ref=e63]: MATCH_2
+                - listitem [ref=e64]:
+                  - link "Ghost Tales at Osborne" [ref=e65]:
+                    - /url: https://www.english-heritage.org.uk/visit/whats-on/osborne-ghost-tales-30-nov/
+                  - paragraph [ref=e66]: Do you dare explore Osborne in the dark this Halloween? Join our storytellers as they guide you on a journey through the past.
+                  - paragraph [ref=e67]: MATCH_3
+      - generic [ref=e69]:
+        - textbox "Begin your story..." [ref=e70]
+        - button "Enable voice" [ref=e71] [cursor=pointer]:
+          - img [ref=e72]
+        - button "Send message" [disabled] [ref=e74]:
+          - img [ref=e75]
+```
