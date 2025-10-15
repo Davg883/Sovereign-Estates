@@ -83,11 +83,35 @@ const InfoWindow: React.FC<InfoWindowProps> = ({
   const status = useMemo(() => getBusinessStatusLabel(liveData), [liveData]);
   const openNowLabel = useMemo(() => getOpenNow(liveData), [liveData]);
 
+  // --- CRITICAL FIX: Defensive programming for rating field ---
   const rating = liveData?.rating;
+  const ratingLabel = (rating !== null && rating !== undefined && typeof rating === 'number') 
+    ? rating.toFixed(1) 
+    : '—';
   const ratingCount = liveData?.userRatingCount;
 
   const handleAskIsabella = () => {
     onAskIsabella(cleanTitle);
+  };
+
+  const handleGetDirections = () => {
+    // FINAL FIX: Direct Google Maps deep link bypasses broken API
+    const placeId = record.location?.placeId;
+    const lat = record.location?.coordinates?.lat;
+    const lng = record.location?.coordinates?.lng;
+    
+    let destination: string;
+    if (placeId) {
+      destination = `place_id:${placeId}`;
+    } else if (lat !== undefined && lng !== undefined) {
+      destination = `${lat},${lng}`;
+    } else {
+      console.error('No valid destination data available');
+      return;
+    }
+    
+    const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
+    window.open(url, '_blank');
   };
 
   return (
@@ -145,10 +169,11 @@ const InfoWindow: React.FC<InfoWindowProps> = ({
 
             {(rating !== undefined || status || openNowLabel) && (
               <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                {/* RATING DISPLAY: Now uses the corrected ratingLabel */}
                 {rating !== undefined && (
                   <span className="flex items-center gap-1 rounded-full bg-white/10 px-2 py-1 font-semibold text-yellow-300">
                     <span>★</span>
-                    <span>{rating.toFixed(1)}</span>
+                    <span>{ratingLabel}</span>
                     {ratingCount ? <span className="text-white/60">({ratingCount.toLocaleString()})</span> : null}
                   </span>
                 )}

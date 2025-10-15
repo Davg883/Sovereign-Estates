@@ -11,6 +11,7 @@ import { textToSpeech } from "../services/elevenLabsService";
 
 interface ChatProps {
   mapPrompt: string | null;
+  locationTitle?: string | null;
   onPromptSent: () => void;
   onOpenMap: (itinerary?: any) => void;
 }
@@ -29,7 +30,7 @@ const buildChatPayload = (messages: Message[]): ChatMessagePayload[] =>
     content: msg.text,
   }));
 
-export const Chat: React.FC<ChatProps> = ({ mapPrompt, onPromptSent, onOpenMap }) => {
+export const Chat: React.FC<ChatProps> = ({ mapPrompt, locationTitle, onPromptSent, onOpenMap }) => {
   const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -108,7 +109,7 @@ export const Chat: React.FC<ChatProps> = ({ mapPrompt, onPromptSent, onOpenMap }
       };
     } else {
       const payload = buildChatPayload(conversationWithUser);
-      const aiResponse = await askIsabella(payload);
+      const aiResponse = await askIsabella(payload, locationTitle);
 
       aiMessage = {
         id: uniqueId(),

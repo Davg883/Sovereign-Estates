@@ -93,24 +93,39 @@ const getSemanticEmbeddingPipeline = () => {
   return semanticEmbeddingPipeline;
 };
 
-const buildPrompt = (question: string, contextBlocks: string, synthesizerEnvelope: string) => [
-  {
-    role: "system" as const,
-    content: `${SYSTEM_INSTRUCTION}\n\n${RAG_INSTRUCTION}\nAlways append a line starting with CITED_SOURCES_JSON: followed by a JSON array of the sourcePath values from the context that you actually used to craft the answer.`,
-  },
-  {
-    role: "user" as const,
-    content: question,
-  },
-  {
-    role: "user" as const,
-    content: `Sovereign DataVault Context:\n${contextBlocks || "No context available."}`,
-  },
-  {
+const buildPrompt = (question: string, contextBlocks: string, synthesizerEnvelope: string, locationContext?: string | null) => {
+  const systemContent = `${SYSTEM_INSTRUCTION}\n\n${RAG_INSTRUCTION}\nAlways append a line starting with CITED_SOURCES_JSON: followed by a JSON array of the sourcePath values from the context that you actually used to craft the answer.`;
+  
+  const messages: Array<{ role: "system" | "user"; content: string }> = [
+    {
+      role: "system" as const,
+      content: systemContent,
+    },
+    {
+      role: "user" as const,
+      content: question,
+    },
+    {
+      role: "user" as const,
+      content: `Sovereign DataVault Context:\n${contextBlocks || "No context available."}`,
+    },
+  ];
+
+  // Inject clean venue name if provided
+  if (locationContext) {
+    messages.push({
+      role: "user" as const,
+      content: `CRITICAL: You are answering about a specific location named "${locationContext}". When citing this location in your response, you MUST use this exact name. This is the authoritative name from the Sovereign DataVault.`,
+    });
+  }
+
+  messages.push({
     role: "user" as const,
     content: synthesizerEnvelope,
-  },
-];
+  });
+
+  return messages;
+};
 
 const classifyIntent = async (
   openai: ReturnType<typeof ensureClients>["openai"],
@@ -710,6 +725,7 @@ export const handleChatRequest = async (req: ApiRequest): Promise<ApiResponse> =
       }
     
       const queryFromBody = typeof body?.query === "string" ? body.query : null;
+      const locationTitle = typeof body?.locationTitle === "string" ? body.locationTitle : null;
       const messageList = Array.isArray(body?.messages)
         ? (body.messages as Array<Record<string, unknown>>)
         : null;
@@ -858,7 +874,7 @@ export const handleChatRequest = async (req: ApiRequest): Promise<ApiResponse> =
           geographicIntent,
         );
     
-        const messages = buildPrompt(promptQuestion, contextBlocks, synthesizerEnvelope);
+        const messages = buildPrompt(promptQuestion, contextBlocks, synthesizerEnvelope, locationTitle);
     
         const chatCompletion = await openai.chat.completions.create({
           model: getChatModel(),

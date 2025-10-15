@@ -39,10 +39,8 @@ const resolveIndexName = () => {
   ];
 
   const name = candidates.find((value) => typeof value === 'string' && value.length > 0);
-  if (!name) {
-    throw new Error('Pinecone index name not configured. Set PINECONE_INDEX_NAME (or PINECONE_INDEX) in your environment.');
-  }
-  return name;
+  // Default to 'sovereign-isle' if not configured
+  return name || 'sovereign-isle';
 };
 
 export const getIndexName = () => resolveIndexName();

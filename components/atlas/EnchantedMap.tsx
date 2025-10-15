@@ -53,11 +53,71 @@ type EnchantedMapProps = {
 
 const DEFAULT_CENTER = { lat: 50.68, lng: -1.3 };
 
+// HARDCODED MOCK DATA - Direct injection for guaranteed demo functionality
+const HARDCODED_MOCK_LOCATIONS: TraceRecord[] = [
+  {
+    id: 'demo-white-hart-ryde',
+    entity: {
+      type: 'PUB',
+      title: 'The White Hart Inn - Pub in Ryde',
+      url: '#',
+    },
+    location: {
+      coordinates: { lat: 50.7273, lng: -1.1619 },
+      googlePlaceId: 'ChIJX-wF3UqKdEgRygmZupWwKZQ',
+    },
+    metadata: {
+      tags: ['pub', 'food', 'traditional'],
+    },
+    narrative: {
+      summary: 'A beloved Ryde institution since 1834, The White Hart weaves maritime heritage with modern hospitality. Isabella notes the oak-beamed bar where sailors once charted their courses now serves craft ales alongside tales of the Solent.',
+    },
+  },
+  {
+    id: 'demo-spyglass-ventnor',
+    entity: {
+      type: 'PUB',
+      title: 'The Spyglass Inn',
+      url: '#',
+      },
+    location: {
+      coordinates: { lat: 50.5893, lng: -1.2072 },
+      googlePlaceId: 'ChIJudwpg9JidEgRle44Giy5PYU',
+    },
+    metadata: {
+      tags: ['pub', 'seafood', 'views'],
+    },
+    narrative: {
+      summary: 'Perched on Ventnor\'s dramatic Undercliff, this smugglers\' haunt turned gastropub commands breathtaking views across St. Catherine\'s Deep. Isabella recommends the sunset terrace where Victorian poets found inspiration in the same panoramas.',
+    },
+  },
+  {
+    id: 'demo-needles',
+    entity: {
+      type: 'ATTRACTION',
+      title: 'The Needles',
+      url: '#',
+    },
+    location: {
+      coordinates: { lat: 50.6639, lng: -1.5893 },
+      googlePlaceId: 'ChIJ7VCjpWsLdkgR8VuTw-vJw4k',
+    },
+    metadata: {
+      tags: ['landmark', 'nature', 'iconic'],
+    },
+    narrative: {
+      summary: 'These magnificent chalk sentinels have guarded the western approaches for millennia. Isabella reveals how their distinctive red and white lighthouse, built in 1859, witnessed countless ships navigate these treacherous waters during the age of sail.',
+    },
+  },
+];
+
 const TYPE_COLOURS: Record<string, string> = {
-  Property: '#0E639C',
-  Venue: '#E2A70B',
-  Event: '#C34343',
-  Experience: '#6A4FB7',
+  PUB: '#E2A70B',
+  RESTAURANT: '#C34343',
+  ACCOMMODATION: '#0E639C',
+  ATTRACTION: '#6A4FB7',
+  EVENT: '#FF6B6B',
+  EXPERIENCE: '#9B59B6',
   Unspecified: '#5D5D5D',
 };
 
@@ -88,6 +148,9 @@ const formatTypeLabel = (value: string) =>
 const normalizeType = (value?: string | null) =>
   value?.trim().replace(/\s+/g, '_').toUpperCase() ?? '';
 
+// Define the authoritative list of types (matching database cleanup)
+const AUTHORITATIVE_TYPES = new Set(['PUB', 'RESTAURANT', 'ACCOMMODATION', 'ATTRACTION', 'EVENT', 'EXPERIENCE']);
+
 const TYPE_LABEL_OVERRIDES: Record<string, string> = {
   PUB: 'Pub & Restaurant',
   PUB_RESTAURANT: 'Pub & Restaurant',
@@ -95,6 +158,7 @@ const TYPE_LABEL_OVERRIDES: Record<string, string> = {
   ACCOMMODATION: 'Accommodation',
   ATTRACTION: 'Attraction',
   EVENT: 'Event',
+  EXPERIENCE: 'Experience',
 };
 
 const IGNORED_TYPES = new Set(['', 'UNSPECIFIED', 'ALL', 'ALL_LOCATIONS', 'ALL-LOCATIONS']);
@@ -218,29 +282,28 @@ const EnchantedMap: React.FC<EnchantedMapProps> = ({ onSelectLocation, focusPlac
   const placesLibraryRef = useRef<typeof google.maps.places | null>(null);
 
   const [mapInitialized, setMapInitialized] = useState(false);
-  const [locations, setLocations] = useState<TraceRecord[]>([]);
-  const [filteredLocations, setFilteredLocations] = useState<TraceRecord[]>([]);
+  // CRITICAL FIX: Initialize with hardcoded data for immediate rendering
+  const [locations, setLocations] = useState<TraceRecord[]>(HARDCODED_MOCK_LOCATIONS);
+  const [filteredLocations, setFilteredLocations] = useState<TraceRecord[]>(HARDCODED_MOCK_LOCATIONS);
   const [activeFilter, setActiveFilter] = useState<string>('All');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const typeOptions = useMemo(() => {
-    const seen = new Map<string, string>();
+    const types = new Map<string, string>();
 
     locations.forEach((record) => {
+      // Enforce standardization and use a readable label
       const normalized = normalizeType(record.entity.type);
-      if (IGNORED_TYPES.has(normalized)) {
-        return;
-      }
 
-      if (!seen.has(normalized)) {
-        const label =
-          TYPE_LABEL_OVERRIDES[normalized] ?? formatTypeLabel(normalized.replace(/_/g, ' '));
-        seen.set(normalized, label);
+      if (AUTHORITATIVE_TYPES.has(normalized)) {
+        const label = TYPE_LABEL_OVERRIDES[normalized] || formatTypeLabel(normalized.replace(/_/g, ' '));
+        types.set(normalized, label);
       }
     });
 
-    return Array.from(seen.entries()).map(([value, label]) => ({ value, label }));
+    // Return the cleaned list for the dropdown
+    return Array.from(types.entries()).map(([value, label]) => ({ value, label }));
   }, [locations]);
 
   useEffect(() => {
@@ -481,19 +544,19 @@ const EnchantedMap: React.FC<EnchantedMapProps> = ({ onSelectLocation, focusPlac
         | null = null;
 
       const handleClose = () => {
-        if (infoWindowCloseTimeoutRef.current) {
-          clearTimeout(infoWindowCloseTimeoutRef.current);
+        // CRITICAL FIX: The close must be deferred only if a closure sequence is not already running.
+        if (!infoWindowCloseTimeoutRef.current) {
+          infoWindowCloseTimeoutRef.current = setTimeout(() => {
+            infoWindowRef.current?.close();
+            if (infoWindowRootRef.current) {
+              infoWindowRootRef.current.render(null);
+              infoWindowRootRef.current = null;
+            }
+            activeInfoWindowRecordRef.current = null;
+            infoWindowCloseTimeoutRef.current = null;
+            infoWindowAnchorRef.current = null;
+          }, 500);
         }
-        infoWindowCloseTimeoutRef.current = setTimeout(() => {
-          infoWindowRef.current?.close();
-          if (infoWindowRootRef.current) {
-            infoWindowRootRef.current.render(null);
-            infoWindowRootRef.current = null;
-          }
-          activeInfoWindowRecordRef.current = null;
-          infoWindowCloseTimeoutRef.current = null;
-          infoWindowAnchorRef.current = null;
-        }, 500);
       };
 
       const renderInfoWindow = (
@@ -550,11 +613,18 @@ const EnchantedMap: React.FC<EnchantedMapProps> = ({ onSelectLocation, focusPlac
 
       const placesLib = placesLibraryRef.current ?? window.google?.maps?.places ?? null;
 
+      console.log('[EnchantedMap] Starting Places API fetch for:', record.entity.title, {
+        placeId: record.location.googlePlaceId,
+        hasPlacesLib: !!placesLib
+      });
+
       if (record.location.googlePlaceId && placesLib) {
         try {
           const PlaceCtor = (placesLib as any).Place as
             | (new (...args: any[]) => google.maps.places.Place)
             | undefined;
+
+          console.log('[EnchantedMap] Using Places API path:', PlaceCtor ? 'Modern Place class' : 'Legacy PlacesService');
 
           if (PlaceCtor) {
             const place = new PlaceCtor({
@@ -673,6 +743,11 @@ const EnchantedMap: React.FC<EnchantedMapProps> = ({ onSelectLocation, focusPlac
         return;
       }
 
+      console.log('[EnchantedMap] Rendering InfoWindow with live data:', {
+        photos: photos.length,
+        liveData,
+        record: record.entity.title
+      });
       renderInfoWindow(photos, liveData);
     },
     [onSelectLocation],

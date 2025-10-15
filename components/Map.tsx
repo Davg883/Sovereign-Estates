@@ -14,6 +14,7 @@ declare global {
 
 interface MapProps {
     onMapSelect: (prompt: string) => void;
+    onLocationSelect?: (title: string) => void;
     itinerary?: Array<{ name: string; lat: number; lng: number; placeId: string }>;
     filterType?: string; // Optional prop for external filter control
 }
@@ -300,15 +301,22 @@ const CompositeInfoWindowContent: React.FC<{
                             )}
 
                             <div className="flex items-center gap-3 flex-wrap text-xs">
-                                {placeDetails.rating !== undefined && (
-                                    <div className="flex items-center gap-1">
-                                        <span className="text-yellow-400">★</span>
-                                        <span className="font-semibold">{placeDetails.rating.toFixed(1)}</span>
-                                        {placeDetails.userRatingsTotal && (
-                                            <span className="text-gray-400">({placeDetails.userRatingsTotal.toLocaleString()})</span>
-                                        )}
-                                    </div>
-                                )}
+                                {(() => {
+                                    const rating = placeDetails?.rating;
+                                    const ratingLabel = (rating !== null && rating !== undefined && typeof rating === 'number') 
+                                        ? rating.toFixed(1) 
+                                        : null;
+                                    
+                                    return ratingLabel && (
+                                        <div className="flex items-center gap-1">
+                                            <span className="text-yellow-400">★</span>
+                                            <span className="font-semibold">{ratingLabel}</span>
+                                            {placeDetails.userRatingsTotal && (
+                                                <span className="text-gray-400">({placeDetails.userRatingsTotal.toLocaleString()})</span>
+                                            )}
+                                        </div>
+                                    );
+                                })()}
                                 {placeDetails.currentOpeningHours?.openNow !== undefined && (
                                     <div
                                         className={`px-2 py-0.5 rounded-full text-xs ${
@@ -430,7 +438,7 @@ const ApiLoadingGuard: React.FC<MapProps> = (props) => {
 };
 
 // Main Map Component
-const MapContent: React.FC<MapProps> = ({ onMapSelect, itinerary, filterType }) => {
+const MapContent: React.FC<MapProps> = ({ onMapSelect, onLocationSelect, itinerary, filterType }) => {
     const { theme } = useTheme();
     const mapContainerRef = useRef<HTMLDivElement>(null);
     const mapInstanceRef = useRef<google.maps.Map | null>(null);
@@ -694,6 +702,12 @@ const MapContent: React.FC<MapProps> = ({ onMapSelect, itinerary, filterType }) 
                 }}
                 onGetDirections={handleGetDirections}
                 onAskIsabella={(prompt) => {
+                    // Pass the location title to parent for context
+                    if (onLocationSelect) {
+                        const selectedEntry = selectedLocation.entries.find(e => e.id === selectedLocation.selectedEntryId);
+                        const title = selectedEntry?.title || selectedLocation.location_name || '';
+                        onLocationSelect(title);
+                    }
                     onMapSelect(prompt);
                     if (infoWindowRef.current) {
                         infoWindowRef.current.close();

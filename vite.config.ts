@@ -128,8 +128,9 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [apiRouterPlugin()],
     define: {
-      'process.env.GOOGLE_API_KEY': JSON.stringify(env.GOOGLE_API_KEY),
-      'process.env.ELEVENLABS_API_KEY': JSON.stringify(env.ELEVENLABS_API_KEY),
+      // SECURITY: Only expose VITE_* prefixed vars to client
+      // Server-side keys (GOOGLE_API_KEY, ELEVENLABS_API_KEY, etc.) 
+      // are accessed via process.env in API routes only
       'import.meta.env.VITE_GOOGLE_MAPS_API_KEY': JSON.stringify(env.VITE_GOOGLE_MAPS_API_KEY),
       'import.meta.env.VITE_GOOGLE_MAP_ID': JSON.stringify(env.VITE_GOOGLE_MAP_ID),
     },

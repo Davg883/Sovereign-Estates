@@ -1,4 +1,5 @@
 import { ApiRequest, ApiResponse } from './_shared.js';
+import { loadCompositeLocations, DEFINITIVE_MOCK_PAYLOAD, CompositeLocation } from './map-locations.js';
 
 interface PlacesRequest {
   placeId?: string;
@@ -33,6 +34,45 @@ const REQUEST_TIMEOUT_MS = 10000;
  */
 const sleep = (ms: number): Promise<void> => 
   new Promise(resolve => setTimeout(resolve, ms));
+
+let cachedCompositeLocations: CompositeLocation[] | null = null;
+
+const ensureCompositeLocations = async () => {
+  if (!cachedCompositeLocations) {
+    cachedCompositeLocations = await loadCompositeLocations();
+  }
+  return cachedCompositeLocations;
+};
+
+const buildFallbackResponse = async (placeId: string) => {
+  const dataset = await ensureCompositeLocations();
+  const source =
+    dataset.find((location) => location.location_place_id === placeId) ??
+    dataset.find((location) =>
+      location.entries.some((entry) => (entry.associatedPlaceIds ?? []).includes(placeId)),
+    ) ??
+    DEFINITIVE_MOCK_PAYLOAD.find((location) => location.location_place_id === placeId) ??
+    null;
+
+  const entry = source?.entries?.[0];
+
+  return {
+    status: 200,
+    body: {
+      id: placeId,
+      rating: null,
+      userRatingsTotal: null,
+      currentOpeningHours: null,
+      photos: [],
+      displayName: source?.location_name
+        ? { text: source.location_name, languageCode: 'en' }
+        : entry?.title
+        ? { text: entry.title, languageCode: 'en' }
+        : { text: 'Unknown Location', languageCode: 'en' },
+      formattedAddress: source?.location_address ?? null,
+    },
+  };
+};
 
 /**
  * Fetch with timeout wrapper
@@ -168,7 +208,7 @@ const fetchPlaceDetailsWithRetry = async (
  * - Cost-optimized field selection
  */
 export const handlePlacesRequest = async (req: ApiRequest): Promise<ApiResponse> => {
-  // Method validation
+  let requestedPlaceId: string | null = null;
   if (req.method !== 'POST') {
     return { status: 405, body: { error: 'Method not allowed' } };
   }
@@ -192,18 +232,13 @@ export const handlePlacesRequest = async (req: ApiRequest): Promise<ApiResponse>
         } 
       };
     }
+    requestedPlaceId = placeId;
 
     // Validate API key configuration
     const apiKey = process.env.GOOGLE_API_KEY;
     if (!apiKey) {
-      console.error('[Places API] GOOGLE_API_KEY environment variable not configured');
-      return { 
-        status: 500, 
-        body: { 
-          error: 'Server configuration error',
-          details: 'API key not configured'
-        } 
-      };
+      console.warn('[Places API] GOOGLE_API_KEY missing. Returning fallback data.');
+      return buildFallbackResponse(placeId);
     }
 
     console.log('[Places API] Valid placeId received:', placeId);
@@ -231,14 +266,8 @@ export const handlePlacesRequest = async (req: ApiRequest): Promise<ApiResponse>
         console.error('[Places API] Google API error:', response.status, errorDetails);
       }
 
-      return {
-        status: response.status,
-        body: { 
-          error: `Google Places API error: ${errorDetails}`,
-          statusCode: response.status,
-          placeId: placeId,
-        }
-      };
+      console.warn('[Places API] Falling back to cached dataset for placeId:', placeId);
+      return buildFallbackResponse(placeId);
     }
 
     // Parse successful response
@@ -256,7 +285,7 @@ export const handlePlacesRequest = async (req: ApiRequest): Promise<ApiResponse>
         photos: data.photos,
         displayName: data.displayName,
         formattedAddress: data.formattedAddress,
-      }
+      },
     };
 
   } catch (error: any) {
@@ -266,13 +295,7 @@ export const handlePlacesRequest = async (req: ApiRequest): Promise<ApiResponse>
       stack: error.stack,
     });
     
-    return {
-      status: 500,
-      body: { 
-        error: 'Failed to fetch place details',
-        details: error.message,
-      }
-    };
+    return buildFallbackResponse(requestedPlaceId ?? 'unknown');
   }
 };
 

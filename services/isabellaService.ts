@@ -71,14 +71,24 @@ const parseErrorMessage = (status: number): string => {
   return 'I am struggling to reach the Sovereign DataVault right now. Please try again shortly.';
 };
 
-export const askIsabella = async (messages: ChatMessagePayload[]): Promise<IsabellaResponse> => {
+export const askIsabella = async (
+  messages: ChatMessagePayload[], 
+  locationTitle?: string | null
+): Promise<IsabellaResponse> => {
   try {
+    const requestBody: { messages: ChatMessagePayload[]; locationTitle?: string } = { messages };
+    
+    // Include locationTitle if provided
+    if (locationTitle) {
+      requestBody.locationTitle = locationTitle;
+    }
+
     const response = await fetch('/api/chat', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ messages }),
+      body: JSON.stringify(requestBody),
     });
 
     if (!response.ok) {

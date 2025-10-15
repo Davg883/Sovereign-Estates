@@ -41,6 +41,7 @@ const App: React.FC = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [view, setView] = useState<View>(getInitialView());
   const [mapPrompt, setMapPrompt] = useState<string | null>(null);
+  const [locationTitle, setLocationTitle] = useState<string | null>(null);
   const [mapItinerary, setMapItinerary] = useState<any>(null);
   const [isLegendVisible, setIsLegendVisible] = useState(false);
 
@@ -227,7 +228,15 @@ const App: React.FC = () => {
                 )}
               </header>
               <div className="flex-grow overflow-hidden">
-                <Chat mapPrompt={mapPrompt} onPromptSent={() => setMapPrompt(null)} onOpenMap={handleOpenMap} />
+                <Chat 
+                  mapPrompt={mapPrompt} 
+                  locationTitle={locationTitle}
+                  onPromptSent={() => {
+                    setMapPrompt(null);
+                    setLocationTitle(null);
+                  }} 
+                  onOpenMap={handleOpenMap} 
+                />
               </div>
             </>
           )}
@@ -238,7 +247,11 @@ const App: React.FC = () => {
           )}
           {view === 'map' && (
             <div className="w-full h-[calc(100vh-2rem)] min-h-[600px]">
-              <MapComponent onMapSelect={handleMapSelect} itinerary={mapItinerary} />
+              <MapComponent 
+                onMapSelect={handleMapSelect} 
+                onLocationSelect={(title) => setLocationTitle(title)}
+                itinerary={mapItinerary} 
+              />
             </div>
           )}
           {view === 'folio' && <VisionaryFolio onBack={() => setView('member')} />}
