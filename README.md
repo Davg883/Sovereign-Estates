@@ -2,7 +2,7 @@
 <img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
 </div>
 
-# VisitWight.AI - Your Sovereign Experience
+# IsleConnect - Your Sovereign Experience
 
 An immersive AI-powered concierge for exploring the Isle of Wight. Isabella now blends Pinecone vector search with OpenAI reasoning to surface the right memories from the Sovereign DataVault, while ElevenLabs continues to lend her a voice.
 
