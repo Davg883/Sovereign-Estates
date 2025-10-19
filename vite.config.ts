@@ -1,14 +1,14 @@
 import path from 'path';
 import { defineConfig, loadEnv } from 'vite';
 import type { IncomingMessage, ServerResponse } from 'http';
-import { handleHealthCheck } from './api/health';
-import { handleChatRequest } from './api/chat';
-import { handleAdminUpsertRequest } from './api/admin/upsert';
-import { handleAdminPrefillRequest } from './api/admin/prefill';
-import { handleMapLocationsRequest } from './api/map-locations';
-import { handlePlacesRequest } from './api/places';
-import { handleRoutesRequest } from './api/routes';
-import type { ApiResponse } from './api/_shared';
+import { handleHealthCheck } from './sovereign-backend/api/health';
+import { handleChatRequest } from './sovereign-backend/api/chat';
+import { handleAdminUpsertRequest } from './sovereign-backend/api/admin/upsert';
+import { handleAdminPrefillRequest } from './sovereign-backend/api/admin/prefill';
+import { handleMapLocationsRequest } from './sovereign-backend/api/map-locations';
+import { handlePlacesRequest } from './sovereign-backend/api/places';
+import { handleRoutesRequest } from './sovereign-backend/api/routes';
+import type { ApiResponse } from './sovereign-backend/api/_shared';
 
 /**
  * Read request body from incoming POST requests
@@ -132,6 +132,16 @@ export default defineConfig(({ mode }) => {
       'process.env.ELEVENLABS_API_KEY': JSON.stringify(env.ELEVENLABS_API_KEY),
       'import.meta.env.VITE_GOOGLE_MAPS_API_KEY': JSON.stringify(env.VITE_GOOGLE_MAPS_API_KEY),
       'import.meta.env.VITE_GOOGLE_MAP_ID': JSON.stringify(env.VITE_GOOGLE_MAP_ID),
+    },
+    server: {
+      proxy: {
+        '/api': {
+          target: 'http://localhost:3001',
+          changeOrigin: true,
+          secure: false,
+        },
+      },
+      hmr: true,
     },
     resolve: {
       alias: {

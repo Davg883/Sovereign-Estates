@@ -27,8 +27,13 @@ if (missingEnv.length > 0) {
   process.exit(1);
 }
 
-const INDEX_NAME = process.env.PINECONE_INDEX_NAME ?? process.env.PINECONE_INDEX ?? 'sovereign-isle';
+const INDEX_NAME = process.env.PINECONE_INDEX_NAME ?? process.env.PINECONE_INDEX;
+if (!INDEX_NAME) {
+  console.error('Pinecone index name not configured. Set PINECONE_INDEX_NAME (or PINECONE_INDEX) before running the embed script.');
+  process.exit(1);
+}
 const EMBEDDING_MODEL = process.env.OPENAI_EMBEDDING_MODEL ?? 'text-embedding-3-small';
+const EMBEDDING_DIMENSION = Number(process.env.OPENAI_EMBEDDING_DIMENSION ?? 384);
 const DATAVAULT_DIR = process.env.SOVEREIGN_DATAVAULT ?? path.join(projectRoot, 'sovereign-datavault');
 
 const pinecone = new Pinecone({ apiKey: process.env.PINECONE_API_KEY });
@@ -53,6 +58,19 @@ function chunkText(text) {
   }
   return chunks;
 }
+
+const normalizeEmbeddingVector = (vector) => {
+  if (!Array.isArray(vector)) {
+    return new Array(EMBEDDING_DIMENSION).fill(0);
+  }
+  if (vector.length === EMBEDDING_DIMENSION) {
+    return vector;
+  }
+  if (vector.length > EMBEDDING_DIMENSION) {
+    return vector.slice(0, EMBEDDING_DIMENSION);
+  }
+  return [...vector, ...new Array(EMBEDDING_DIMENSION - vector.length).fill(0)];
+};
 
 async function collectMarkdownFiles(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -162,9 +180,12 @@ async function embedFile(filePath) {
 
   const enrichedLocation = await enrichLocationWithPlaces(data.location, fileName);
   
+  const vectorType = data.vector_type ?? 'architects_ledger';
+
   const metadata = {
     ...baseMetadata,
     ...(enrichedLocation || {}),
+    vector_type: vectorType,
   };
 
   const baseId = data.id ?? path.basename(filePath, path.extname(filePath));
@@ -188,9 +209,11 @@ async function embedFile(filePath) {
       continue;
     }
 
+    const normalizedEmbedding = normalizeEmbeddingVector(embedding);
+
     vectors.push({
       id: `${baseId}-chunk-${i}`,
-      values: embedding,
+      values: normalizedEmbedding,
       metadata: {
         ...metadata,
         chunk_index: i,

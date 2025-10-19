@@ -10,6 +10,10 @@ export interface DataVaultSource {
   summary: string | null;
   source: string | null;
   score: number | null;
+  brain?: string | null;
+  placeId?: string | null;
+  loreSnippet?: string | null;
+  liveFacts?: string | null;
 }
 
 export enum Sender {
@@ -25,7 +29,7 @@ export interface SpecialContent {
   alt?: string;
   title?: string;
   // For map_link type, we can include itinerary data
-  itinerary?: Array<{ name: string, lat: number, lng: number, placeId: string }>;
+  itinerary?: Array<{ name: string; lat: number; lng: number; placeId: string }>;
 }
 
 export interface Message {
@@ -35,4 +39,6 @@ export interface Message {
   specialContent?: SpecialContent;
   places?: Place[];
   sources?: DataVaultSource[];
+  status?: 'pending' | 'sent' | 'error';
+  error?: string | null;
 }

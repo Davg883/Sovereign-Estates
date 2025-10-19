@@ -10,7 +10,7 @@ for (const file of envFiles) {
 }
 
 const apiKey = process.env.PINECONE_API_KEY;
-const indexName = process.env.PINECONE_INDEX ?? 'sovereign-isle';
+const indexName = process.env.PINECONE_INDEX ?? process.env.PINECONE_INDEX_NAME;
 const dimension = Number(process.env.PINECONE_DIMENSION ?? 1536);
 const metric = process.env.PINECONE_METRIC ?? 'cosine';
 const cloud = process.env.PINECONE_CLOUD ?? 'aws';
@@ -18,6 +18,11 @@ const region = process.env.PINECONE_REGION ?? 'us-east-1';
 
 if (!apiKey) {
   console.error('PINECONE_API_KEY is not set.');
+  process.exit(1);
+}
+
+if (!indexName) {
+  console.error('Pinecone index name not configured. Set PINECONE_INDEX or PINECONE_INDEX_NAME before running the create-index script.');
   process.exit(1);
 }
 

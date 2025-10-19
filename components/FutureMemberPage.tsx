@@ -63,7 +63,7 @@ export const FutureMemberPage: React.FC<FutureMemberPageProps> = ({ onBack, onEn
                 <h3 className="font-serif-elegant text-2xl">Sovereign Dispatches</h3>
                 <p className="text-sm uppercase tracking-[0.35em] text-white/60">Stories from the Inner Circle</p>
                 <p className="text-sm leading-relaxed text-gray-200 md:text-base">
-                  Journey deeper through my newly unveiled chronicles�curated essays, field notes, and whispered futures from the Isle of Wight. Every dispatch is an invitation to stand at the edge of what comes next.
+                  Journey deeper through my newly unveiled chronicles—curated essays, field notes, and whispered futures from the Isle of Wight. Every dispatch is an invitation to stand at the edge of what comes next.
                 </p>
               </div>
               <div className="mt-auto flex flex-col gap-3 sm:flex-row">

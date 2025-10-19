@@ -1,0 +1,106 @@
+:root {
+  --se-cream: #F9F6F2;
+  --se-ink: #1D2A38;
+  --se-ink-soft: #2E3B4C;
+  --se-slate: #5B6B7C;
+  --se-cloud: #E7E1D9;
+  --se-gold: #D4AF37;
+  --se-gold-bright: #E8C766;
+  --se-rose: #B38A73;
+  --se-radius-pill: 999px;
+  --se-radius-card: 28px;
+  --se-shadow-soft: 0 20px 40px rgba(29, 42, 56, 0.18);
+  --se-shadow-strong: 0 28px 60px rgba(29, 42, 56, 0.25);
+  font-family: 'Lato', 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--se-cream);
+  color: var(--se-ink);
+  font-family: 'Lato', 'Montserrat', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--se-ink);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--se-gold);
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-serif-elegant {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  color: var(--se-ink);
+  letter-spacing: 0.02em;
+}
+
+.font-sans-refined,
+p, span, div, label, input, textarea, button {
+  font-family: 'Lato', 'Montserrat', system-ui, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+[data-card-surface] {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--se-shadow-soft);
+  border-radius: var(--se-radius-card);
+}
+
+[data-pill]{
+  border-radius: var(--se-radius-pill);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--se-gold), var(--se-rose));
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(29, 42, 56, 0.08);
+}
+
+#root {
+  min-height: 100vh;
+  background: var(--se-cream);
+}
+
+.shadow-sovereign {
+  box-shadow: var(--se-shadow-strong);
+}
+
+.text-ink {
+  color: var(--se-ink);
+}
+
+.text-gold {
+  color: var(--se-gold);
+}
+
+.bg-cream {
+  background-color: var(--se-cream);
+}
+
+.bg-ink {
+  background-color: var(--se-ink);
+}
+
+.bg-gold {
+  background-color: var(--se-gold);
+}

@@ -16,9 +16,9 @@ const formatAIText = (text: string) => {
   let safeText = escapeHtml(text);
 
   return safeText
-    .replace(/^##\s+(.*?)\s*##*$/gm, '<h2 class="font-serif-elegant text-xl font-semibold my-3 text-white">$1</h2>')
-    .replace(/^###\s+(.*?)\s*##*$/gm, '<h3 class="font-serif-elegant text-lg font-semibold my-2.5 text-white">$1</h3>')
-    .replace(/^####\s+(.*?)\s*##*$/gm, '<h4 class="font-serif-elegant font-semibold my-2 text-white">$1</h4>')
+    .replace(/^##\s+(.*?)\s*##*$/gm, '<h2 class="font-serif-elegant text-xl font-semibold my-3 text-[#F9F6F2]">$1</h2>')
+    .replace(/^###\s+(.*?)\s*##*$/gm, '<h3 class="font-serif-elegant text-lg font-semibold my-2.5 text-[#F9F6F2]">$1</h3>')
+    .replace(/^####\s+(.*?)\s*##*$/gm, '<h4 class="font-serif-elegant font-semibold my-2 text-[#F9F6F2]">$1</h4>')
     .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold">$1</strong>')
     .replace(/\*(.*?)\*/g, '<em class="italic">$1</em>')
     .replace(/\n/g, '<br />');
@@ -80,13 +80,6 @@ const SourcesDisplay: React.FC<{ sources: DataVaultSource[] }> = ({ sources }) =
             )}
             {source.summary && (
               <p className="mt-1 text-xs text-white/70">{source.summary}</p>
-            )}
-            {(source.startDate || source.endDate || source.startTime || source.endTime) && (
-              <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-white/50">
-                {source.startDate}
-                {source.startTime ? ` · ${source.startTime}` : ''}
-                {source.endDate ? ` — ${source.endDate}${source.endTime ? ` · ${source.endTime}` : ''}` : ''}
-              </p>
             )}
             {source.source && (
               <p className="mt-0.5 text-[11px] uppercase tracking-[0.2em] text-white/50">
@@ -159,6 +152,25 @@ const SpeakingIndicator: React.FC = () => (
 
 export const MessageComponent: React.FC<MessageProps> = ({ message, onOpenItineraries, isSpeaking, onOpenMap }) => {
   const isAI = message.sender === Sender.AI;
+  const isPending = message.status === 'pending';
+  const isError = message.status === 'error';
+  const bubbleBaseClasses = isAI ? 'bg-black/40 rounded-tl-none text-white' : 'bg-white/20 text-white rounded-br-none';
+  const bubbleStateClasses = [
+    isPending ? 'opacity-80' : '',
+    isError ? 'border border-red-400/60 shadow-[0_0_12px_rgba(248,113,113,0.35)]' : '',
+    'px-4 py-3 rounded-2xl max-w-xl backdrop-blur-sm transition-opacity duration-200',
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const placeholderText = isAI ? 'Isabella is composing a considered reply…' : 'Sending…';
+  const displayText = message.text && message.text.trim().length > 0 ? message.text : placeholderText;
+  const statusLabel = isPending
+    ? isAI
+      ? 'Crafting an answer grounded in the archive…'
+      : 'Sending your request…'
+    : isError
+      ? message.error ?? 'We could not deliver this message.'
+      : null;
 
   return (
     <div className={`flex items-start gap-4 my-4 ${isAI ? '' : 'flex-row-reverse'}`}>
@@ -169,19 +181,24 @@ export const MessageComponent: React.FC<MessageProps> = ({ message, onOpenItiner
         </div>
       )}
       <div className={`flex flex-col ${isAI ? 'items-start' : 'items-end'}`}>
-        <div className={`px-4 py-3 rounded-2xl max-w-xl ${isAI ? 'bg-white/10 rounded-tl-none' : 'bg-blue-600/50 text-white rounded-br-none'}`}>
+        <div className={`${bubbleStateClasses} ${bubbleBaseClasses}`}>
           {isAI ? (
             <div
               className="text-white whitespace-pre-wrap"
-              dangerouslySetInnerHTML={{ __html: formatAIText(message.text) }}
+              dangerouslySetInnerHTML={{ __html: formatAIText(displayText) }}
             />
           ) : (
-            <p className="text-white whitespace-pre-wrap">{message.text}</p>
+            <p className="text-white whitespace-pre-wrap">{displayText}</p>
           )}
         </div>
+        {statusLabel && (
+          <p className={`mt-1 text-xs italic ${isError ? 'text-rose-200' : 'text-white/70'}`}>
+            {statusLabel}
+          </p>
+        )}
         {message.specialContent && <SpecialContentDisplay content={message.specialContent} onOpenItineraries={onOpenItineraries} onOpenMap={onOpenMap} />}
-        {message.places && <PlacesDisplay places={message.places} />}
-        {message.sources && <SourcesDisplay sources={message.sources} />}
+        {message.places && !isPending && <PlacesDisplay places={message.places} />}
+        {message.sources && !isPending && <SourcesDisplay sources={message.sources} />}
       </div>
     </div>
   );

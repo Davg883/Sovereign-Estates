@@ -46,7 +46,7 @@ Since your project has API routes in the same repo, add ALL backend variables:
    
    # Pinecone
    PINECONE_API_KEY=pcsk_2R3rbo_LET2CpCurdyEx3MG7mrD6HQy46RLUGCuYwbjCcCiG9W1z4dYcwLNGFKXmz7Zghy
-   PINECONE_INDEX_NAME=sovereign-isle
+   PINECONE_INDEX_NAME=[YOUR_PINECONE_INDEX_NAME]
    PINECONE_CLOUD=aws
    PINECONE_REGION=us-east-1
    PINECONE_TOP_K=4

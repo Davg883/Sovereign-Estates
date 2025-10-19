@@ -45,3 +45,85 @@ export const poiCategoryIcons: Record<string, string> = {
   'castle': castleIcon,
   'garden': gardenIcon
 };
+
+// ————————————————————————————————————————————————————————————
+// Sovereign Estates bespoke, minimalist line icons (SVG markup)
+// Designed for luxury, clarity, cohesion, and scalability
+// ————————————————————————————————————————————————————————————
+
+type IconOpts = {
+  size?: number;        // px
+  stroke?: string;      // CSS color
+  strokeWidth?: number; // px
+  linecap?: 'round' | 'square' | 'butt';
+  linejoin?: 'round' | 'bevel' | 'miter';
+};
+
+// Standalone fleur-de-lis for "Sovereign" listings (primary mark)
+// Defaults: gold stroke, thicker line
+export function sovereignFleurSVG({
+  size = 22,
+  stroke = '#D4AF37',
+  strokeWidth = 2,
+  linecap = 'round',
+  linejoin = 'round'
+}: IconOpts = {}): string {
+  return `
+<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linecap="${linecap}" stroke-linejoin="${linejoin}">
+  <!-- Vertical stem -->
+  <path d="M12 2 L12 7"/>
+  <!-- Upper petals -->
+  <path d="M12 2 L15 6"/>
+  <path d="M12 2 L9 6"/>
+  <!-- Lower petals / balance -->
+  <path d="M12 7 L10 10"/>
+  <path d="M12 7 L14 10"/>
+  <!-- Inner flourish -->
+  <path d="M12 7 L12 12"/>
+</svg>`;
+}
+
+// Elegant key with subtle fleur-de-lis head for "Buy" listings
+// Defaults: charcoal stroke, single-weight line
+export function buyKeyFleurSVG({
+  size = 22,
+  stroke = '#1D2A38',
+  strokeWidth = 1.5,
+  linecap = 'round',
+  linejoin = 'round'
+}: IconOpts = {}): string {
+  return `
+<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linecap="${linecap}" stroke-linejoin="${linejoin}">
+  <!-- Fleur head (minimal, sovereign echo) -->
+  <path d="M12 3 L12 7"/>
+  <path d="M12 3 L14.2 5.6"/>
+  <path d="M12 3 L9.8 5.6"/>
+  <!-- Neck into shaft -->
+  <path d="M12 7 L12 13"/>
+  <!-- Key bit (simple, permanent) -->
+  <path d="M10.5 13 H13.5"/>
+  <path d="M13.5 13 V15"/>
+</svg>`;
+}
+
+// Simpler key with small tag for "Rent" listings (clear hierarchy)
+// Defaults: charcoal stroke, single-weight line
+export function rentKeyTagSVG({
+  size = 22,
+  stroke = '#1D2A38',
+  strokeWidth = 1.5,
+  linecap = 'round',
+  linejoin = 'round'
+}: IconOpts = {}): string {
+  return `
+<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linecap="${linecap}" stroke-linejoin="${linejoin}">
+  <!-- Simple head -->
+  <path d="M12 4 V8"/>
+  <!-- Shaft -->
+  <path d="M12 8 V13"/>
+  <!-- Bit -->
+  <path d="M10.5 13 H13.5"/>
+  <!-- Tag (lease metaphor) -->
+  <rect x="9" y="14.5" width="6" height="4" rx="0.8"/>
+</svg>`;
+}

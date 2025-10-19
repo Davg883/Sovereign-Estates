@@ -43,7 +43,7 @@ An immersive AI-powered concierge for exploring the Isle of Wight. Isabella now 
 
    # Pinecone
    PINECONE_API_KEY=your_pinecone_key
-   PINECONE_INDEX_NAME=sovereign-isle        # index name inside your Pinecone project
+   PINECONE_INDEX_NAME=your_pinecone_index   # required: index name inside your Pinecone project
    PINECONE_TOP_K=4                        # optional override
    PINECONE_UPSERT_BATCH=20                # optional override
 
@@ -146,7 +146,7 @@ Use this script to show stakeholders how the upgraded temporal classifier, orche
 | `OPENAI_CHAT_MODEL` | Optional override for the chat completion model |
 | `OPENAI_EMBEDDING_MODEL` | Optional override for embeddings (defaults to `text-embedding-3-small`) |
 | `PINECONE_API_KEY` | Required for accessing the Pinecone index |
-| `PINECONE_INDEX_NAME` | Name of the Pinecone index (defaults to `sovereign-isle`) |
+| `PINECONE_INDEX_NAME` | Name of the Pinecone index (must be provided; no default) |
 | `ELEVENLABS_API_KEY` | Enables text-to-speech playback |
 | `MAPS_API_KEY` | Powers the itinerary map experience |
 | `API_KEY` | Legacy Google Gemini key (only needed if you retain the old integration) |

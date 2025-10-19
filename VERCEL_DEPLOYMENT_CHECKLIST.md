@@ -37,7 +37,7 @@ OPENAI_TEMPERATURE=0.7
 # Pinecone
 # IMPORTANT: keep these names exactly as shown (PINECONE_*). Do NOT use "PINECODE_*".
 PINECONE_API_KEY=pcsk_2R3rbo_LET2CpCurdyEx3MG7mrD6HQy46RLUGCuYwbjCcCiG9W1z4dYcwLNGFKXmz7Zghy
-PINECONE_INDEX_NAME=sovereign-isle
+PINECONE_INDEX_NAME=[YOUR_PINECONE_INDEX_NAME]
 PINECONE_CLOUD=aws
 PINECONE_REGION=us-east-1
 PINECONE_TOP_K=4
@@ -61,7 +61,7 @@ CURRENT_DATE=2025-10-30
 6. Add these referrers:
    ```
    https://*.vercel.app/*
-   https://sovereign-isle.vercel.app/*
+   https://your-vercel-project.vercel.app/*
    https://your-custom-domain.com/*
    http://localhost:*/*
    ```
@@ -85,7 +85,7 @@ After adding all environment variables:
 ## 🔍 Verification Steps
 
 After deployment:
-1. Check the deployment URL (e.g., https://sovereign-isle.vercel.app)
+1. Check the deployment URL (e.g., https://your-vercel-project.vercel.app)
 2. Open browser console (F12)
 3. Verify no red errors
 4. Test:

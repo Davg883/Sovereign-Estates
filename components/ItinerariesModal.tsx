@@ -53,7 +53,7 @@ export const ItinerariesModal: React.FC<ItinerariesModalProps> = ({ isOpen, onCl
             <ItineraryCard 
                 imgSrc="https://picsum.photos/seed/poet/800/600"
                 title="A Poet's Sanctuary"
-                description="Find inspiration in tranquility. Experience the contemplative beauty that moved Tennyson, reimagined through an artistic lens."
+                description="Find inspiration in tranquillity. Experience the contemplative beauty that moved Tennyson, reimagined through an artistic lens."
             />
         </div>
       </div>
