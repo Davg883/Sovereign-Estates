@@ -196,3 +196,4 @@ Use this script to show stakeholders how the upgraded temporal classifier, orche
 - [OpenAI API](https://platform.openai.com/docs)
 - [Pinecone](https://docs.pinecone.io/)
 - [ElevenLabs](https://elevenlabs.io/)
+# Sovereign-Estates
