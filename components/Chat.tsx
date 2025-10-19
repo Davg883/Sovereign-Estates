@@ -11,6 +11,7 @@ import { textToSpeech } from "../services/elevenLabsService";
 
 interface ChatProps {
   mapPrompt: string | null;
+  locationTitle?: string | null;
   onPromptSent: () => void;
   onOpenMap: (itinerary?: any) => void;
 }
@@ -29,8 +30,13 @@ const buildChatPayload = (messages: Message[]): ChatMessagePayload[] =>
     content: msg.text,
   }));
 
+<<<<<<< HEAD
 export const Chat: React.FC<ChatProps> = ({ mapPrompt, onPromptSent, onOpenMap }) => {
   const [messages, setMessages] = useState<Message[]>([]);
+=======
+export const Chat: React.FC<ChatProps> = ({ mapPrompt, locationTitle, onPromptSent, onOpenMap }) => {
+  const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
+>>>>>>> 82706f19fd8f8c10089bfc31469384ced8386982
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -131,6 +137,7 @@ export const Chat: React.FC<ChatProps> = ({ mapPrompt, onPromptSent, onOpenMap }
     setIsLoading(true);
 
     if (specialContent && specialContent.type === "map_link") {
+<<<<<<< HEAD
       setMessages((prev) =>
         prev.map((msg) => {
           if (msg.id === userId) {
@@ -149,6 +156,28 @@ export const Chat: React.FC<ChatProps> = ({ mapPrompt, onPromptSent, onOpenMap }
       );
       setIsLoading(false);
       return;
+=======
+      aiMessage = {
+        id: uniqueId(),
+        sender: Sender.AI,
+        text: "Allow me to craft a bespoke journey for you. A day that begins with the dramatic cliffs of The Needles, where the chalk stacks stand sentinel against the endless sky. We'll then journey to Osborne House, Queen Victoria's cherished retreat, where history whispers through the halls. Finally, we'll descend into the enchanting Shanklin Chine, where water and wind have carved a cathedral of natural wonder.\n\n...allow me to show you this journey on my Enchanted Atlas.",
+        specialContent,
+        places: [],
+        sources: [],
+      };
+    } else {
+      const payload = buildChatPayload(conversationWithUser);
+      const aiResponse = await askIsabella(payload, locationTitle);
+
+      aiMessage = {
+        id: uniqueId(),
+        sender: Sender.AI,
+        text: aiResponse.text,
+        specialContent,
+        places: [],
+        sources: aiResponse.sources,
+      };
+>>>>>>> 82706f19fd8f8c10089bfc31469384ced8386982
     }
 
     const payload = buildChatPayload(conversationWithUser);

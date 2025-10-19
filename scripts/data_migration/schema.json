@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://visitwight.ai/schemas/transformed-record.schema.json",
+  "title": "TransformedTourismRecord",
+  "description": "Normalized record schema for tourism and property content prepared for AI processing.",
+  "type": "object",
+  "required": [
+    "id",
+    "chunkIndex",
+    "narrative",
+    "location"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9\\-]+$",
+      "description": "Deterministic slug for the record (e.g. albion-hotel-chunk-1)."
+    },
+    "chunkIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Zero-based index tracking narrative segmentation for the source record."
+    },
+    "narrative": {
+      "type": "string",
+      "description": "Cleaned narrative text that is safe for AI embedding."
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "name",
+        "placeId",
+        "coordinates",
+        "postalAddress"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Canonical name for the location (e.g. Freshwater Bay)."
+        },
+        "placeId": {
+          "type": "string",
+          "description": "Google Places place_id used to enrich the record."
+        },
+        "area": {
+          "type": "string",
+          "description": "Human friendly area reference (e.g. Freshwater Bay)."
+        },
+        "fullAddress": {
+          "type": "string",
+          "description": "Original full address string sourced from upstream data."
+        },
+        "coordinates": {
+          "type": "object",
+          "required": [
+            "lat",
+            "lng"
+          ],
+          "properties": {
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90,
+              "description": "Latitude in decimal degrees."
+            },
+            "lng": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180,
+              "description": "Longitude in decimal degrees."
+            }
+          },
+          "additionalProperties": false
+        },
+        "postalAddress": {
+          "type": "object",
+          "required": [
+            "street",
+            "town",
+            "postcode",
+            "country"
+          ],
+          "properties": {
+            "street": {
+              "type": "string",
+              "description": "Primary street line for the location."
+            },
+            "town": {
+              "type": "string",
+              "description": "Town, village, or locality name."
+            },
+            "postcode": {
+              "type": "string",
+              "description": "Postal or ZIP code."
+            },
+            "country": {
+              "type": "string",
+              "description": "Country name."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Optional keyword tags for downstream discovery."
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "dataset": {
+          "type": "string",
+          "description": "Identifier of the upstream dataset."
+        },
+        "extractedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the original record was captured."
+        }
+      },
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Flexible container for additional structured attributes.",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

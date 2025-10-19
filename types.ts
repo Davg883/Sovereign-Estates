@@ -10,10 +10,17 @@ export interface DataVaultSource {
   summary: string | null;
   source: string | null;
   score: number | null;
+<<<<<<< HEAD
   brain?: string | null;
   placeId?: string | null;
   loreSnippet?: string | null;
   liveFacts?: string | null;
+=======
+  startDate?: string | null;
+  endDate?: string | null;
+  startTime?: string | null;
+  endTime?: string | null;
+>>>>>>> 82706f19fd8f8c10089bfc31469384ced8386982
 }
 
 export enum Sender {
@@ -39,6 +46,9 @@ export interface Message {
   specialContent?: SpecialContent;
   places?: Place[];
   sources?: DataVaultSource[];
+<<<<<<< HEAD
   status?: 'pending' | 'sent' | 'error';
   error?: string | null;
+=======
+>>>>>>> 82706f19fd8f8c10089bfc31469384ced8386982
 }

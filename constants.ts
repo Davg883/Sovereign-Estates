@@ -1,4 +1,4 @@
-import { Message, Sender, SpecialContent } from './types';
+import { Message, Sender, SpecialContent } from './types.js';
 
 export const uniqueId = (): string => `id-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
 
@@ -35,8 +35,16 @@ export const DEMO_PROMPTS: Record<string, SpecialContent> = {
     "what's available in freshwater bay?": {
         type: 'map_link',
         itinerary: [
+<<<<<<< HEAD
             { name: "Freshwater Bay Manor", lat: 50.6659, lng: -1.5158, placeId: "freshwater-bay-manor" },
             { name: "Cliffside Atelier Residence", lat: 50.6674, lng: -1.5119, placeId: "cliffside-atelier-residence" },
         ],
     },
+=======
+            { name: "The Needles", lat: 50.6625, lng: -1.5897, placeId: "ChIJ7V20sZ-5c0gRj_j-n_Zz4wA" },
+            { name: "Osborne House", lat: 50.7503, lng: -1.2858, placeId: "ChIJPV_B-uK3c0gR7B_V_B-uI0" },
+            { name: "Shanklin Chine", lat: 50.6276, lng: -1.1764, placeId: "ChIJ2-p8iOG_c0gRxj-p8iOG_c0" }
+        ]
+    }
+>>>>>>> 82706f19fd8f8c10089bfc31469384ced8386982
 };

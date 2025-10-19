@@ -99,6 +99,7 @@ const App: React.FC = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [view, setView] = useState<View>(getInitialView());
   const [mapPrompt, setMapPrompt] = useState<string | null>(null);
+  const [locationTitle, setLocationTitle] = useState<string | null>(null);
   const [mapItinerary, setMapItinerary] = useState<any>(null);
   const [isLegendVisible, setIsLegendVisible] = useState(false);
   const [customQuery, setCustomQuery] = useState<string>('');
@@ -234,9 +235,80 @@ const App: React.FC = () => {
       <div className="relative z-10 flex min-h-screen items-center justify-start flex-col p-4">
         <div className="flex min-h-screen w-full max-w-6xl flex-col transition-filter duration-300">
           {view === 'chat' && (
+<<<<<<< HEAD
             <div className="flex-grow flex flex-col w-full">
               <Chat mapPrompt={mapPrompt} onPromptSent={() => setMapPrompt(null)} onOpenMap={handleOpenMap} />
             </div>
+=======
+            <>
+              <header className="py-8 text-center text-white flex-shrink-0">
+                <div className="relative mx-auto flex max-w-3xl items-center justify-center gap-3 text-center">
+                  <h1 className="font-serif-elegant text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight tracking-wide">
+                    I am Isabella. The last true Sovereign of this Isle.
+                  </h1>
+                  <button
+                    type="button"
+                    onMouseEnter={() => setIsLegendVisible(true)}
+                    onMouseLeave={() => setIsLegendVisible(false)}
+                    onFocus={() => setIsLegendVisible(true)}
+                    onBlur={() => setIsLegendVisible(false)}
+                    onClick={() => setIsLegendVisible((prev) => !prev)}
+                    className="hidden md:inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-white/10 text-sm font-semibold text-white/80 transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                    aria-label="Who is Isabella?"
+                    aria-expanded={isLegendVisible}
+                  >
+                    i
+                  </button>
+                  {isLegendVisible && (
+                    <div
+                      className="absolute top-full left-1/2 z-20 mt-4 w-full max-w-md -translate-x-1/2 rounded-2xl border border-white/15 bg-black/85 p-4 text-left text-sm leading-relaxed text-gray-200 shadow-2xl backdrop-blur"
+                      onMouseEnter={() => setIsLegendVisible(true)}
+                      onMouseLeave={() => setIsLegendVisible(false)}
+                    >
+                      <p className="font-serif-elegant text-lg text-white">The Legend of Isabella</p>
+                      <p className="mt-2">
+                        Isabella de Fortibus was the last feudal Queen of the Isle of Wight in the 13th century - a ruler renowned for her wisdom and vision. Today her sovereign spirit animates this guide, an AI trained on centuries of stories, secrets, and local lore to help you begin your own unforgettable chapter.
+                      </p>
+                    </div>
+                  )}
+                </div>
+                <p className="font-serif-elegant text-2xl md:text-3xl lg:text-4xl mt-4">
+                  How can I help you begin your story?
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setIsLegendVisible((prev) => !prev)}
+                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium uppercase tracking-[0.35em] text-white/80 transition hover:bg-white/20 md:hidden"
+                  aria-expanded={isLegendVisible}
+                >
+                  Who is Isabella?
+                </button>
+                {isLegendVisible && (
+                  <div
+                    className="mt-3 w-full rounded-2xl border border-white/15 bg-black/80 p-4 text-left text-sm leading-relaxed text-gray-200 shadow-xl backdrop-blur md:hidden"
+                    onMouseEnter={() => setIsLegendVisible(true)}
+                    onMouseLeave={() => setIsLegendVisible(false)}
+                  >
+                    <p className="font-serif-elegant text-lg text-white">The Legend of Isabella</p>
+                    <p className="mt-2">
+                      Isabella de Fortibus was the last feudal Queen of the Isle of Wight in the 13th century - a ruler renowned for her wisdom and vision. Today her sovereign spirit animates this guide, an AI trained on centuries of stories, secrets, and local lore to help you begin your own unforgettable chapter.
+                    </p>
+                  </div>
+                )}
+              </header>
+              <div className="flex-grow overflow-hidden">
+                <Chat 
+                  mapPrompt={mapPrompt} 
+                  locationTitle={locationTitle}
+                  onPromptSent={() => {
+                    setMapPrompt(null);
+                    setLocationTitle(null);
+                  }} 
+                  onOpenMap={handleOpenMap} 
+                />
+              </div>
+            </>
+>>>>>>> 82706f19fd8f8c10089bfc31469384ced8386982
           )}
           {view === 'member' && (
             <div className="w-full">
@@ -244,7 +316,17 @@ const App: React.FC = () => {
             </div>
           )}
           {view === 'map' && (
+<<<<<<< HEAD
             <MemoizedMapContainer {...mapContainerProps} />
+=======
+            <div className="w-full h-[calc(100vh-2rem)] min-h-[600px]">
+              <MapComponent 
+                onMapSelect={handleMapSelect} 
+                onLocationSelect={(title) => setLocationTitle(title)}
+                itinerary={mapItinerary} 
+              />
+            </div>
+>>>>>>> 82706f19fd8f8c10089bfc31469384ced8386982
           )}
           {view === 'folio' && <VisionaryFolio onBack={() => setView('member')} pieces={sovereignEstatesPieces} />}
           {view === 'admin' && isAdminEnabled && (

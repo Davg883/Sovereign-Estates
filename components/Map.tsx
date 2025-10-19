@@ -27,9 +27,16 @@ const ensureAbsoluteImageUrl = (url?: string | null): string | undefined => {
 };
 
 interface MapProps {
+<<<<<<< HEAD
   onMapSelect: (prompt: string) => void;
   itinerary?: Array<{ name: string; lat: number; lng: number; placeId: string }>;
   filterType?: string;
+=======
+    onMapSelect: (prompt: string) => void;
+    onLocationSelect?: (title: string) => void;
+    itinerary?: Array<{ name: string; lat: number; lng: number; placeId: string }>;
+    filterType?: string; // Optional prop for external filter control
+>>>>>>> 82706f19fd8f8c10089bfc31469384ced8386982
 }
 
 interface SelectedLocationState {
@@ -114,6 +121,7 @@ const createMarkerElement = (location: CompositeLocation): HTMLElement => {
   marker.setAttribute('data-marker', 'sovereign');
   const surface = isSovereign ? '#F6EEDB' : '#F9F6F2'; // Background color for marker
 
+<<<<<<< HEAD
   // Build DOM nodes explicitly to ensure SVG renders in all environments
   const outer = document.createElement('div');
   outer.style.cssText = `
@@ -137,6 +145,218 @@ const createMarkerElement = (location: CompositeLocation): HTMLElement => {
   outer.appendChild(svgEl);
   marker.appendChild(outer);
   return marker;
+=======
+    return (
+        <div
+            className="w-full max-w-md bg-gradient-to-b from-black/95 to-black/90 text-white"
+            style={{ maxHeight: '450px', overflowY: 'auto' }}
+        >
+            {/* Header with location name */}
+            <header className="p-3 border-b border-[#D4AF37]/20 bg-black/50 sticky top-0 z-10">
+                <h3 className="font-serif-elegant text-base text-[#FFD700]">
+                    {location.location_name || 'Sovereign Location'}
+                </h3>
+                {location.location_address && (
+                    <p className="text-xs text-gray-400 mt-1">{location.location_address}</p>
+                )}
+            </header>
+
+            {/* Entry Tags */}
+            {location.entries.length > 1 && (
+                <div className="p-3 border-b border-[#D4AF37]/10">
+                    <div className="flex flex-wrap gap-2">
+                        {location.entries.map((entry) => (
+                            <button
+                                key={entry.id}
+                                onClick={() => onSelectEntry(entry.id)}
+                                className={`px-3 py-1 rounded-full text-xs transition-all ${
+                                    location.selectedEntryId === entry.id
+                                        ? 'bg-[#FFD700] text-black font-semibold'
+                                        : 'bg-[#D4AF37]/20 text-[#FFD700] hover:bg-[#D4AF37]/30'
+                                } flex items-center gap-1`}
+                            >
+                                <span>{getIconForType(entry.type)}</span>
+                                <span>{entry.type || 'Info'}</span>
+                            </button>
+                        ))}
+                    </div>
+                </div>
+            )}
+
+            {/* Selected Entry Content */}
+            <div className="p-3 border-b border-[#D4AF37]/10">
+                <div className="flex items-center gap-2 mb-2">
+                    <span className="text-lg">{getIconForType(selectedEntry?.type)}</span>
+                    <h4 className="font-serif-elegant text-sm text-[#FFD700]">{selectedEntry?.title}</h4>
+                </div>
+                <p className="text-gray-300 text-xs leading-relaxed italic whitespace-pre-wrap">
+                    "{displayContent}"
+                </p>
+                {selectedEntry?.url && (
+                    <a 
+                        href={selectedEntry.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block mt-2 text-xs text-blue-400 hover:text-blue-300"
+                    >
+                        Learn more →
+                    </a>
+                )}
+            </div>
+
+            {/* Live Google Places Data */}
+            {placeDetails && (
+                <div className="p-3">
+                    <div className="flex items-center gap-2 mb-2">
+                        <svg className="w-4 h-4 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                fillRule="evenodd"
+                                d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                                clipRule="evenodd"
+                            />
+                        </svg>
+                        <h4 className="font-serif-elegant text-sm text-blue-400">Live Intelligence</h4>
+                    </div>
+
+                    {isLoadingDetails && (
+                        <div className="flex items-center justify-center py-4">
+                            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-[#FFD700]" />
+                        </div>
+                    )}
+
+                    {!isLoadingDetails && placeDetails && (
+                        <div className="space-y-3">
+                            {placeDetails.photos && placeDetails.photos.length > 0 && (
+                                <div className="relative">
+                                    <div
+                                        ref={scrollContainerRef}
+                                        className="flex gap-2 overflow-x-auto scrollbar-hide"
+                                        style={{ scrollbarWidth: 'none' }}
+                                    >
+                                        {placeDetails.photos.slice(0, 5).map((photo, idx) => (
+                                            <img
+                                                key={idx}
+                                                src={getPhotoUrl(photo.name, 300)}
+                                                alt={`Photo ${idx + 1}`}
+                                                className="h-24 min-w-[150px] object-cover rounded"
+                                            />
+                                        ))}
+                                    </div>
+                                    {placeDetails.photos.length > 1 && (
+                                        <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-1 pointer-events-none">
+                                            <button
+                                                onClick={() => scrollPhotos('left')}
+                                                className="pointer-events-auto bg-black/60 text-white rounded-full p-1 text-xs"
+                                            >
+                                                <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                                                </svg>
+                                            </button>
+                                            <button
+                                                onClick={() => scrollPhotos('right')}
+                                                className="pointer-events-auto bg-black/60 text-white rounded-full p-1 text-xs"
+                                            >
+                                                <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+
+                            <div className="flex items-center gap-3 flex-wrap text-xs">
+                                {(() => {
+                                    const rating = placeDetails?.rating;
+                                    const ratingLabel = (rating !== null && rating !== undefined && typeof rating === 'number') 
+                                        ? rating.toFixed(1) 
+                                        : null;
+                                    
+                                    return ratingLabel && (
+                                        <div className="flex items-center gap-1">
+                                            <span className="text-yellow-400">★</span>
+                                            <span className="font-semibold">{ratingLabel}</span>
+                                            {placeDetails.userRatingsTotal && (
+                                                <span className="text-gray-400">({placeDetails.userRatingsTotal.toLocaleString()})</span>
+                                            )}
+                                        </div>
+                                    );
+                                })()}
+                                {placeDetails.currentOpeningHours?.openNow !== undefined && (
+                                    <div
+                                        className={`px-2 py-0.5 rounded-full text-xs ${
+                                            placeDetails.currentOpeningHours.openNow
+                                                ? "bg-green-500/20 text-green-400"
+                                                : "bg-red-500/20 text-red-400"
+                                        }`}
+                                    >
+                                        {placeDetails.currentOpeningHours.openNow ? "Open" : "Closed"}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    )}
+                </div>
+            )}
+
+            {/* Actions Footer */}
+            <footer className="p-3 border-t border-[#D4AF37]/20 bg-black/50 space-y-2">
+                <div className="grid grid-cols-3 gap-2 text-xs">
+                    <button
+                        onClick={onToggleExpanded}
+                        className="px-2 py-1.5 bg-blue-500/20 border border-blue-400/30 rounded-full text-blue-300 flex items-center justify-center gap-1"
+                    >
+                        {location.isExpanded ? 'Show Less' : 'Discover'}
+                    </button>
+                    <button
+                        onClick={onGetDirections}
+                        className="px-2 py-1.5 bg-[#D4AF37]/20 border border-[#D4AF37]/30 rounded-full text-[#FFD700] flex items-center justify-center gap-1"
+                    >
+                        {isLoadingRoute ? (
+                            <span className="flex items-center gap-1">
+                                <span className="animate-spin h-3 w-3 border-b border-[#FFD700] rounded-full" />
+                                Loading
+                            </span>
+                        ) : (
+                            'Directions'
+                        )}
+                    </button>
+                    <button
+                        onClick={() => onAskIsabella(`Tell me about ${selectedEntry?.title || location.location_name}`)}
+                        className="px-2 py-1.5 bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-full text-[#FFD700] flex items-center justify-center gap-1"
+                    >
+                        Ask Isabella
+                    </button>
+                </div>
+
+                {routeInfo && (
+                    <div className="p-2 bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded space-y-1.5">
+                        <div className="flex justify-between text-xs">
+                            <span className="text-gray-300">Distance:</span>
+                            <span className="text-[#FFD700] font-semibold">{(routeInfo.distanceMeters / 1000).toFixed(1)} km</span>
+                        </div>
+                        <div className="flex justify-between text-xs">
+                            <span className="text-gray-300">Duration:</span>
+                            <span className="text-[#FFD700] font-semibold">{routeInfo.duration.replace('s', ' mins')}</span>
+                        </div>
+                        <a
+                            href={getNavigationDeepLink(
+                                location.location_lat,
+                                location.location_lng,
+                                location.location_name || 'Location',
+                            )}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block w-full px-3 py-1.5 bg-green-500/20 border border-green-400/30 rounded-full text-green-300 text-xs text-center"
+                        >
+                            Start Navigation
+                        </a>
+                    </div>
+                )}
+            </footer>
+        </div>
+    );
+>>>>>>> 82706f19fd8f8c10089bfc31469384ced8386982
 };
 
 const FilterPanel: React.FC<{
@@ -172,6 +392,7 @@ const FilterPanel: React.FC<{
             </button>
           ))}
         </div>
+<<<<<<< HEAD
       </div>
       <div>
         <p className="text-xs uppercase tracking-[0.18em] text-[#5B6B7C]">Locale</p>
@@ -200,6 +421,308 @@ const FilterPanel: React.FC<{
               step={25000}
               onChange={(event) => onPriceChange({ min: Number(event.target.value), max: activeRange.max })}
               className="mt-1 w-full rounded-full border border-[#D4AF37]/40 px-3 py-1.5 text-sm text-[#1D2A38]"
+=======
+    );
+};
+
+// Loading Status Checker Component
+const ApiLoadingGuard: React.FC<MapProps> = (props) => {
+    const apiLoaded = useApiIsLoaded();
+
+    if (!apiLoaded) {
+        return (
+            <div className="flex items-center justify-center h-full">
+                <div className="flex flex-col items-center text-center text-gray-200">
+                    <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-[#FFD700] mb-4"></div>
+                    <p className="font-serif-elegant text-lg text-[#FFD700]">
+                        Charting the Enchanted Atlas...
+                    </p>
+                </div>
+            </div>
+        );
+    }
+
+    return <MapContent {...props} />;
+};
+
+// Main Map Component
+const MapContent: React.FC<MapProps> = ({ onMapSelect, onLocationSelect, itinerary, filterType }) => {
+    const { theme } = useTheme();
+    const mapContainerRef = useRef<HTMLDivElement>(null);
+    const mapInstanceRef = useRef<google.maps.Map | null>(null);
+    const [mapInitialized, setMapInitialized] = useState(false);
+    
+    // State for filtering
+    const [activeFilter, setActiveFilter] = useState<string>(filterType || 'All');
+    const [compositeLocations, setCompositeLocations] = useState<CompositeLocation[]>([]);
+    
+    // State for selected location
+    const [selectedLocation, setSelectedLocation] = useState<SelectedLocationState | null>(null);
+    const [placeDetails, setPlaceDetails] = useState<PlaceDetails | null>(null);
+    const [isLoadingPlaceDetails, setIsLoadingPlaceDetails] = useState(false);
+    const [routeInfo, setRouteInfo] = useState<RouteDetails | null>(null);
+    const [isLoadingRoute, setIsLoadingRoute] = useState(false);
+    const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
+    
+    const infoWindowRef = useRef<google.maps.InfoWindow | null>(null);
+    const routePolylineRef = useRef<google.maps.Polyline | null>(null);
+    const markerRefs = useRef<Map<string, google.maps.marker.AdvancedMarkerElement>>(new Map());
+    const reactRootRef = useRef<ReactDOM.Root | null>(null);
+
+    // Update filter when external prop changes
+    useEffect(() => {
+        if (filterType) {
+            setActiveFilter(filterType);
+        }
+    }, [filterType]);
+
+    // Get available types from all locations
+    const availableTypes = useMemo(() => {
+        const types = new Set<string>();
+        compositeLocations.forEach(loc => {
+            loc.entries.forEach(entry => {
+                if (entry.type) types.add(entry.type);
+            });
+        });
+        return Array.from(types).sort();
+    }, [compositeLocations]);
+
+    // Filter locations based on active filter
+    const filteredLocations = useMemo(() => {
+        if (activeFilter === 'All') {
+            return compositeLocations;
+        }
+        return compositeLocations.filter(location =>
+            location.entries.some(entry => entry.type === activeFilter)
+        );
+    }, [compositeLocations, activeFilter]);
+
+    // Initialize map
+    useEffect(() => {
+        console.log('Map initialization starting with theme:', theme);
+
+        if (!mapContainerRef.current) {
+            console.log('No map container ref - skipping initialization');
+            return;
+        }
+
+        if (mapInstanceRef.current) {
+            handleInfoWindowClose();
+        }
+
+        markerRefs.current.forEach((marker) => {
+            marker.map = null;
+        });
+        markerRefs.current.clear();
+
+        if (routePolylineRef.current) {
+            routePolylineRef.current.setMap(null);
+            routePolylineRef.current = null;
+        }
+
+        mapInstanceRef.current = null;
+        infoWindowRef.current = null;
+
+        setMapInitialized(false);
+
+        const lightMapId = 'e0df9c01f40e23d5b6c6f64a';
+        const darkMapId = 'e0df9c01f40e23d598a19585';
+        const activeMapId = theme === 'dark' ? darkMapId : lightMapId;
+
+        const mapConfig: google.maps.MapOptions = {
+            center: DEFAULT_CENTER,
+            zoom: 11,
+            mapId: activeMapId,
+            disableDefaultUI: true,
+            zoomControl: true,
+            mapTypeControl: true,
+            mapTypeControlOptions: {
+                mapTypeIds: ['roadmap', 'satellite'],
+                style: window.google.maps.MapTypeControlStyle.DROPDOWN_MENU,
+                position: window.google.maps.ControlPosition.TOP_RIGHT,
+            },
+            gestureHandling: 'greedy',
+            clickableIcons: true,
+        };
+
+        console.log('Creating map with config:', mapConfig);
+        const map = new window.google.maps.Map(mapContainerRef.current, mapConfig);
+        console.log('Map created successfully with Map ID:', activeMapId);
+
+        mapInstanceRef.current = map;
+
+        const infoWindow = new window.google.maps.InfoWindow({
+            maxWidth: 450,
+        });
+        infoWindowRef.current = infoWindow;
+
+        const infoWindowCloseListener = window.google.maps.event.addListener(infoWindow, 'closeclick', () => {
+            handleInfoWindowClose();
+        });
+
+        setMapInitialized(true);
+
+        return () => {
+            setMapInitialized(false);
+            handleInfoWindowClose();
+
+            if (infoWindowCloseListener) {
+                window.google.maps.event.removeListener(infoWindowCloseListener);
+            }
+
+            if (infoWindowRef.current) {
+                infoWindowRef.current.close();
+                infoWindowRef.current = null;
+            }
+
+            if (reactRootRef.current) {
+                reactRootRef.current.unmount();
+                reactRootRef.current = null;
+            }
+
+            markerRefs.current.forEach((marker) => {
+                marker.map = null;
+            });
+            markerRefs.current.clear();
+
+            if (routePolylineRef.current) {
+                routePolylineRef.current.setMap(null);
+                routePolylineRef.current = null;
+            }
+
+            mapInstanceRef.current = null;
+        };
+    }, [theme]);
+
+    // Fetch composite locations on mount
+    useEffect(() => {
+        fetchCompositeMapLocations()
+            .then((locations) => setCompositeLocations(locations))
+            .catch((error) => console.error('Failed to fetch composite locations:', error));
+    }, []);
+
+    // Render markers for filtered locations
+    useEffect(() => {
+        if (!mapInitialized || !mapInstanceRef.current) return;
+
+        // Clear existing markers
+        markerRefs.current.forEach(marker => marker.map = null);
+        markerRefs.current.clear();
+
+        // Create markers for filtered locations
+        filteredLocations.forEach((location) => {
+            if (!mapInstanceRef.current) return;
+
+            const markerContent = document.createElement('div');
+            markerContent.innerHTML = createCustomMarkerHTML(location, 40);
+            markerContent.style.cursor = 'pointer';
+
+            const marker = new window.google.maps.marker.AdvancedMarkerElement({
+                map: mapInstanceRef.current,
+                position: { lat: location.location_lat, lng: location.location_lng },
+                content: markerContent,
+                title: location.location_name || 'Sovereign Location',
+            });
+
+            marker.addListener('click', () => {
+                handleMarkerClick(location, marker);
+            });
+
+            markerRefs.current.set(location.location_id, marker);
+        });
+
+    }, [mapInitialized, filteredLocations]);
+
+    const handleInfoWindowClose = () => {
+        setSelectedLocation(null);
+        setPlaceDetails(null);
+        setIsLoadingPlaceDetails(false);
+        clearRoute();
+        if (reactRootRef.current) {
+            reactRootRef.current.unmount();
+            reactRootRef.current = null;
+        }
+    };
+
+    const handleMarkerClick = async (location: CompositeLocation, marker: google.maps.marker.AdvancedMarkerElement) => {
+        const initialSelection: SelectedLocationState = { 
+            ...location, 
+            isExpanded: false,
+            selectedEntryId: location.entries[0]?.id || null
+        };
+        setSelectedLocation(initialSelection);
+        setPlaceDetails(null);
+        setRouteInfo(null);
+        setIsLoadingRoute(false);
+
+        if (infoWindowRef.current && mapInstanceRef.current) {
+            const content = document.createElement('div');
+            content.id = 'infowindow-content';
+
+            if (reactRootRef.current) {
+                reactRootRef.current.unmount();
+            }
+            reactRootRef.current = ReactDOM.createRoot(content);
+
+            infoWindowRef.current.setContent(content);
+            infoWindowRef.current.open({
+                map: mapInstanceRef.current,
+                anchor: marker,
+            });
+        }
+
+        if (!location.location_place_id) {
+            console.warn('No valid place ID for this location. Skipping API call.');
+            setIsLoadingPlaceDetails(false);
+            return;
+        }
+
+        setIsLoadingPlaceDetails(true);
+
+        try {
+            const details = await fetchPlaceDetails(location.location_place_id);
+            setPlaceDetails(details);
+        } catch (error) {
+            console.error('Failed to fetch place details:', error);
+            setPlaceDetails(null);
+        } finally {
+            setIsLoadingPlaceDetails(false);
+        }
+    };
+
+    const updateInfoWindowContent = () => {
+        if (!selectedLocation || !reactRootRef.current) {
+            return;
+        }
+
+        reactRootRef.current.render(
+            <CompositeInfoWindowContent
+                location={selectedLocation}
+                placeDetails={placeDetails}
+                isLoadingDetails={isLoadingPlaceDetails}
+                routeInfo={routeInfo}
+                isLoadingRoute={isLoadingRoute}
+                onSelectEntry={(entryId) => {
+                    setSelectedLocation(prev => prev ? { ...prev, selectedEntryId: entryId } : prev);
+                }}
+                onToggleExpanded={() => {
+                    setSelectedLocation(prev => prev ? { ...prev, isExpanded: !prev.isExpanded } : prev);
+                }}
+                onGetDirections={handleGetDirections}
+                onAskIsabella={(prompt) => {
+                    // Pass the location title to parent for context
+                    if (onLocationSelect) {
+                        const selectedEntry = selectedLocation.entries.find(e => e.id === selectedLocation.selectedEntryId);
+                        const title = selectedEntry?.title || selectedLocation.location_name || '';
+                        onLocationSelect(title);
+                    }
+                    onMapSelect(prompt);
+                    if (infoWindowRef.current) {
+                        infoWindowRef.current.close();
+                    }
+                    handleInfoWindowClose();
+                }}
+>>>>>>> 82706f19fd8f8c10089bfc31469384ced8386982
             />
           </div>
           <div className="flex-1">

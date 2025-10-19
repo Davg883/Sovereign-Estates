@@ -1,0 +1,77 @@
+# Page snapshot
+
+```yaml
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - img [ref=e5]
+    - img "Scenic view of the Isle of Wight" [ref=e6]
+    - img [ref=e7]
+    - img [ref=e8]
+  - generic [ref=e10]:
+    - button "Explore the map" [ref=e11] [cursor=pointer]: Explore the Map
+    - button "View Sovereign Membership details" [ref=e12] [cursor=pointer]: Sovereign Membership
+    - button "Open Isabella Admin" [ref=e13] [cursor=pointer]: Isabella Admin
+  - generic [ref=e15]:
+    - generic [ref=e16]:
+      - heading "I am Isabella. The last true Sovereign of this Isle." [level=1] [ref=e18]
+      - paragraph [ref=e19]: How can I help you begin your story?
+      - button "Who is Isabella?" [ref=e20] [cursor=pointer]
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - generic [ref=e24]: Isle of Wight
+        - generic [ref=e25]:
+          - img [ref=e26]
+          - generic [ref=e28]: 15°C
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - img "Isabella Logo" [ref=e33]
+          - generic [ref=e37]: Welcome. The story of this island is ancient and ever-new. How may I assist you today?
+        - paragraph [ref=e41]: Cowes, UK
+        - generic [ref=e42]:
+          - img "Isabella Logo" [ref=e45]
+          - generic [ref=e47]:
+            - generic [ref=e49]:
+              - text: Ah, Cowes—a charming haven alive with maritime heritage and vibrant coastal allure. While your inquiry beckons for the essence of Cowes specifically, I must provide you with some enchanting experiences from the Isle of Wight that harmoniously resonate with the spirit of your visit.
+              - text: Picture yourself as the sun dips below the horizon, casting golden hues upon the waters. You may wish to indulge in the haunting narratives of the past with
+              - emphasis [ref=e50]: Ghost Tales at Osborne
+              - text: ", where storytellers guide you through the shadows of history, weaving tales that linger long after dusk has settled."
+              - text: For a more earthly delight,
+              - emphasis [ref=e51]: The Buddle Smuggler's Inn
+              - text: awaits you with its seasonal fare, fine wines, and the comforting embrace of real ales, all set within a picturesque garden that offers breathtaking sea views. It’s the perfect spot to unwind and soak in the island’s charm.
+              - text: Continuing your journey, consider a visit to
+              - emphasis [ref=e52]: The Waverley
+              - text: in Newport, a welcoming pub and accommodation that serves locally sourced delights, all while providing stunning views of Carisbrooke Castle—a true testament to the island's rich heritage.
+              - text: Lastly, if the night calls for adventure,
+              - emphasis [ref=e53]: The Smugglers' Cove
+              - text: offers an enchanting dining experience, illuminated by lanterns and accompanied by whispered folklore, perfect for those who appreciate the magic of the Isle.
+              - text: Explore these curated sovereign suggestions, which weave together the island’s history, culture, and culinary artistry into a tapestry of unforgettable experiences.
+            - generic [ref=e54]:
+              - paragraph [ref=e55]: Sovereign DataVault
+              - list [ref=e56]:
+                - listitem [ref=e57]:
+                  - link "Ghost Tales at Osborne" [ref=e58] [cursor=pointer]:
+                    - /url: https://www.english-heritage.org.uk/visit/whats-on/osborne-ghost-tales-30-nov/
+                  - paragraph [ref=e59]: Do you dare explore Osborne in the dark this Halloween? Join our storytellers as they guide you on a journey through the past.
+                  - paragraph [ref=e60]: MATCH_1
+                - listitem [ref=e61]:
+                  - link "The Buddle Smuggler's Inn, Isle of Wight Pub" [ref=e62] [cursor=pointer]:
+                    - /url: https://www.buddleinn.co.uk/
+                  - paragraph [ref=e63]: The Buddle Inn offers seasonal food, fine wines, real ales, and a beautiful pub garden with sea views.
+                  - paragraph [ref=e64]: MATCH_2
+                - listitem [ref=e65]:
+                  - link "The Waverley, Newport" [ref=e66] [cursor=pointer]:
+                    - /url: https://www.waverleyinn.co.uk/index
+                  - paragraph [ref=e67]: A welcoming pub and accommodation located in Carisbrooke, Newport, offering locally sourced food and drinks with stunning views of Carisbrooke Castle.
+                  - paragraph [ref=e68]: MATCH_3
+                - listitem [ref=e69]:
+                  - link "The Smugglers' Cove" [ref=e70] [cursor=pointer]:
+                    - /url: /dining/smugglers-cove
+                  - paragraph [ref=e71]: An after-dusk tide-to-table ritual lit by lanterns and whispered folklore.
+                  - paragraph [ref=e72]: MATCH_4
+      - generic [ref=e74]:
+        - textbox "Begin your story..." [ref=e75]
+        - button "Enable voice" [ref=e76] [cursor=pointer]:
+          - img [ref=e77]
+        - button "Send message" [disabled] [ref=e79]:
+          - img [ref=e80]
+```

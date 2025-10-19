@@ -1,0 +1,340 @@
+[
+  {
+    "chunkId": "albion-hotel-chunk-1",
+    "entity": {
+      "type": "Accommodation",
+      "title": "The Albion Hotel: A Living Legacy",
+      "url": "/venues/the-albion"
+    },
+    "location": {
+      "name": "Freshwater Bay",
+      "area": "Freshwater Bay",
+      "googlePlaceId": "ChIJ3zAFJSiAc0gRBtZ59R4OcB0",
+      "coordinates": {
+        "lat": 50.6702521,
+        "lng": -1.5113178999999999
+      },
+      "postalAddress": {
+        "street": "",
+        "town": "",
+        "postcode": "",
+        "country": ""
+      }
+    },
+    "metadata": {
+      "source": "sovereign-datavault/albion-hotel.md",
+      "summary": "A storied clifftop haven where smugglers, poets, and modern seekers meet.",
+      "tags": [
+        "heritage",
+        "luxury",
+        "tennyson",
+        "smuggling"
+      ],
+      "title": "The Albion Hotel: A Living Legacy",
+      "type": "Accommodation",
+      "url": "/venues/the-albion"
+    },
+    "narrative": {
+      "summary": "A storied clifftop haven where smugglers, poets, and modern seekers meet.",
+      "fullText": "st a twilight storytelling in the Smugglers' Parlour—local actor-guides animate true tales of privateers and queens. Pair a stay at The Albion with a guided walk on Tennyson Down at dawn. The early light makes a promise few places can keep: that history and the present can move in the same breath."
+    }
+  },
+  {
+    "chunkId": "albion-hotel-freshwater-bay-chunk-0",
+    "entity": {
+      "type": "Venue",
+      "title": "The Albion Hotel | Boutique Coastal Retreat on the Isle of Wight",
+      "url": "https://www.albionhotel.co.uk/"
+    },
+    "location": {
+      "name": "Albion Hotel",
+      "area": "Albion Hotel",
+      "googlePlaceId": "ChIJOVJgfyeAc0gRjSeJ19uotAo",
+      "coordinates": {
+        "lat": 50.670163,
+        "lng": -1.5118612
+      },
+      "postalAddress": {
+        "street": "Albion Hotel, Freshwater Bay, Freshwater",
+        "town": "",
+        "postcode": "PO40 9RA",
+        "country": "United Kingdom"
+      }
+    },
+    "metadata": {
+      "source": "admin/albion-hotel-freshwater-bay",
+      "summary": "Discover The Albion, in Freshwater Bay. Unwind in elegant coastal comfort with sea views, warm hospitality and exclusive guest experiences.",
+      "tags": [
+        "hotel",
+        "coastal retreat",
+        "Isle of Wight",
+        "Freshwater Bay",
+        "boutique hotel",
+        "sea views",
+        "restaurant",
+        "bar"
+      ],
+      "title": "The Albion Hotel | Boutique Coastal Retreat on the Isle of Wight",
+      "type": "Venue",
+      "url": "https://www.albionhotel.co.uk/"
+    },
+    "narrative": {
+      "summary": "Discover The Albion, in Freshwater Bay. Unwind in elegant coastal comfort with sea views, warm hospitality and exclusive guest experiences.",
+      "fullText": "Nestled in Freshwater Bay, a stone's throw from the Needles, the newly refurbished Albion Hotel invites you to indulge in the art of simplicity, where every detail is thoughtfully crafted to ensure your stay is as effortless as it is enjoyable. The hotel features fully air-conditioned rooms designed for comfort, offering stunning sea views. Guests can enjoy meals at The Rock restaurant, which boasts spectacular views and a sun-drenched terrace, or relax at The Cabin, the hotel's historic bar. With a focus on tranquility and hospitality, The Albion Hotel promises a memorable coastal retreat."
+    }
+  },
+  {
+    "chunkId": "smugglers-cove-pub-chunk-0",
+    "entity": {
+      "type": "Culinary",
+      "title": "The Smugglers' Cove",
+      "url": "/dining/smugglers-cove"
+    },
+    "location": {
+      "name": "Steephill Cove Beach",
+      "area": "Steephill Cove",
+      "googlePlaceId": "ChIJR7W0Q2qPdEgRzA5ev3arB08",
+      "coordinates": {
+        "lat": 50.588811799999995,
+        "lng": -1.2240404999999999
+      },
+      "postalAddress": {
+        "street": "Steephill Road",
+        "town": "Ventnor",
+        "postcode": "",
+        "country": "United Kingdom"
+      }
+    },
+    "metadata": {
+      "source": "sovereign-datavault/smugglers-cove-pub.md",
+      "summary": "An after-dusk tide-to-table ritual lit by lanterns and whispered folklore.",
+      "tags": [
+        "seafood",
+        "hidden",
+        "stories",
+        "nightlife"
+      ],
+      "title": "The Smugglers' Cove",
+      "type": "Culinary",
+      "url": "/dining/smugglers-cove"
+    },
+    "narrative": {
+      "summary": "An after-dusk tide-to-table ritual lit by lanterns and whispered folklore.",
+      "fullText": "Steephill Cove is only accessible by foot, which is why The Smugglers' Cove supper club feels like a shared secret. Lanterns hook onto chalk walls, and the evening's catch arrives across pebbles in wicker crates. Chef Mira Godwin salts and chars everything over driftwood embers while a local fiddler keeps time with the tide. Signature plates include lobster with fennel pollen butter, ale-battered monkfish cheeks, and an elderflower posset crowned with sea buckthorn shards. Between courses, a storyteller shares legends of hidden brandy casks and the queens who turned a blind eye to keep the island fed. **Guest Signals** - Seating: 26 guests maximum, communal tables carved from salvaged hulls. - Best For: Twilight proposals, unconventional corporate retreats, families with teens seeking wonder. - Reservation Note: Submit personal tastes and dietary boundaries 72 hours in advance; Isabella adjusts the alchemy for each table. Arrive just before sunset. The cove erupts in gold, and the firs"
+    }
+  },
+  {
+    "chunkId": "buddle-inn-001-chunk-0",
+    "entity": {
+      "type": "Venue",
+      "title": "The Buddle Smuggler's Inn, Isle of Wight Pub",
+      "url": "https://www.buddleinn.co.uk/"
+    },
+    "location": {
+      "name": "The Buddle Inn",
+      "area": "The Buddle Inn",
+      "googlePlaceId": "ChIJoczT0_mFdEgR9ed--CvVzsc",
+      "coordinates": {
+        "lat": 50.5792126,
+        "lng": -1.2912432999999999
+      },
+      "postalAddress": {
+        "street": "Saint Catherine's Road, Niton",
+        "town": "Ventnor",
+        "postcode": "PO38 2NE",
+        "country": "United Kingdom"
+      }
+    },
+    "metadata": {
+      "source": "admin/buddle-inn-001",
+      "summary": "The Buddle Inn offers seasonal food, fine wines, real ales, and a beautiful pub garden with sea views.",
+      "tags": [
+        "pub",
+        "restaurant",
+        "Isle of Wight",
+        "sea views",
+        "live music",
+        "weddings",
+        "function room hire"
+      ],
+      "title": "The Buddle Smuggler's Inn, Isle of Wight Pub",
+      "type": "Venue",
+      "url": "https://www.buddleinn.co.uk/"
+    },
+    "narrative": {
+      "summary": "The Buddle Inn offers seasonal food, fine wines, real ales, and a beautiful pub garden with sea views.",
+      "fullText": "The Buddle Smuggler's Inn is a charming pub located on the Isle of Wight, known for its seasonal food and a wide selection of fine wines and real ales. Guests can enjoy Sunday roasts in a picturesque pub garden that boasts stunning sea views. The inn also provides hotel rooms, function room hire for events, and hosts live music, making it a perfect venue for weddings and gatherings."
+    }
+  },
+  {
+    "chunkId": "ghost-tales-osborne-2025-chunk-0",
+    "entity": {
+      "type": "Event",
+      "title": "Ghost Tales at Osborne",
+      "url": "https://www.english-heritage.org.uk/visit/whats-on/osborne-ghost-tales-30-nov/"
+    },
+    "location": {
+      "name": "Osborne",
+      "area": "Osborne",
+      "googlePlaceId": "ChIJuxYZ1WZjdEgR5YYM_BTbfIo",
+      "coordinates": {
+        "lat": 50.7502688,
+        "lng": -1.2694121
+      },
+      "postalAddress": {
+        "street": "",
+        "town": "",
+        "postcode": "",
+        "country": ""
+      }
+    },
+    "metadata": {
+      "end_date": "2025-10-31",
+      "end_time": "21:30",
+      "source": "admin/ghost-tales-osborne-2025",
+      "start_date": "2025-10-29",
+      "start_time": "18:15",
+      "summary": "Do you dare explore Osborne in the dark this Halloween? Join our storytellers as they guide you on a journey through the past.",
+      "tags": [
+        "Halloween",
+        "Ghost Stories",
+        "Outdoor Event",
+        "Adults Only"
+      ],
+      "title": "Ghost Tales at Osborne",
+      "type": "Event",
+      "url": "https://www.english-heritage.org.uk/visit/whats-on/osborne-ghost-tales-30-nov/"
+    },
+    "narrative": {
+      "summary": "Do you dare explore Osborne in the dark this Halloween? Join our storytellers as they guide you on a journey through the past.",
+      "fullText": "Join our storytellers for an eerie exploration of Osborne, filled with ghostly tales and supernatural sightings. This event is designed for adults only, so be prepared for a chilling experience. Don't forget to bring a torch as the tours will take place outdoors and things are going to get dark."
+    }
+  },
+  {
+    "chunkId": "tennyson-trail-chunk-0",
+    "entity": {
+      "type": "Experience",
+      "title": "Along the Tennyson Trail",
+      "url": "/experiences/tennyson-trail"
+    },
+    "location": {
+      "name": "Carisbrooke, Freshwater",
+      "area": "Freshwater to Carisbrooke",
+      "googlePlaceId": "ChIJm3c7LkeBc0gR3qZff4KAWmY",
+      "coordinates": {
+        "lat": 50.6823638,
+        "lng": -1.5170348999999999
+      },
+      "postalAddress": {
+        "street": "School Green Road",
+        "town": "Freshwater",
+        "postcode": "PO40 9BB",
+        "country": "United Kingdom"
+      }
+    },
+    "metadata": {
+      "source": "sovereign-datavault/tennyson-trail.md",
+      "summary": "A ridge-line pilgrimage tracing poetry, chalk cliffs, and royal whispers.",
+      "tags": [
+        "hiking",
+        "literary",
+        "landscape",
+        "mindful"
+      ],
+      "title": "Along the Tennyson Trail",
+      "type": "Experience",
+      "url": "/experiences/tennyson-trail"
+    },
+    "narrative": {
+      "summary": "A ridge-line pilgrimage tracing poetry, chalk cliffs, and royal whispers.",
+      "fullText": "The Tennyson Trail is the Isle of Wight's high spine. It begins with gull cries above Freshwater Bay and winds inland toward Carisbrooke Castle, offering 14 miles of shifting perspectives. Chalk downlands, heath, and woodland knit together, each bend revealing an unexpected fragment of the island's soul. Walkers often pause near the Tennyson Monument where the poet himself found clarity. The winds carry salt and wild thyme. On a clear day you can trace the Solent all the way to the mainland and watch yachts sketch silver lines across the water. **Why Isabella Recommends It** - Mindful Trekking: Gentle ascents reward you without exhausting you, perfect for contemplative guests. - Heritage Touchpoints: The trail passes Bronze Age burial mounds, wartime lookout posts, and the echo of Queen Victoria's carriage route. - Season Notes: Late summer brings purple swathes of heather; winter mornings unwrap low sun haloes around the Needles. Finish at Carisbrooke Castle at golden hour. The well-h"
+    }
+  },
+  {
+    "chunkId": "waverley-newport-chunk-0",
+    "entity": {
+      "type": "Venue",
+      "title": "The Waverley, Newport",
+      "url": "https://www.waverleyinn.co.uk/index"
+    },
+    "location": {
+      "name": "The Waverley",
+      "area": "The Waverley",
+      "googlePlaceId": "ChIJQZAdFEB9dEgRUbfrQUjSQVY",
+      "coordinates": {
+        "lat": 50.691676699999995,
+        "lng": -1.3154772
+      },
+      "postalAddress": {
+        "street": "2 Clatterford Road",
+        "town": "Newport",
+        "postcode": "PO30 1PA",
+        "country": "United Kingdom"
+      }
+    },
+    "metadata": {
+      "source": "admin/waverley-newport",
+      "summary": "A welcoming pub and accommodation located in Carisbrooke, Newport, offering locally sourced food and drinks with stunning views of Carisbrooke Castle.",
+      "tags": [
+        "pub",
+        "accommodation",
+        "local food",
+        "Carisbrooke Castle",
+        "Isle of Wight",
+        "Sunday lunch",
+        "cyclists",
+        "walkers"
+      ],
+      "title": "The Waverley, Newport",
+      "type": "Venue",
+      "url": "https://www.waverleyinn.co.uk/index"
+    },
+    "narrative": {
+      "summary": "A welcoming pub and accommodation located in Carisbrooke, Newport, offering locally sourced food and drinks with stunning views of Carisbrooke Castle.",
+      "fullText": "The Waverley is situated in the heart of Carisbrooke, just a short walk from Carisbrooke Castle and the Tennyson trail. Known for its friendly atmosphere, the pub serves a diverse menu featuring locally sourced ingredients, with a special emphasis on Sunday lunches. The establishment also offers en-suite rooms, making it a popular choice for cyclists and walkers exploring the Isle of Wight's beautiful scenery. With ample outdoor seating and a large car park, The Waverley is an ideal spot for both relaxation and adventure."
+    }
+  },
+  {
+    "chunkId": "union-inn-cowes-chunk-0",
+    "entity": {
+      "type": "Venue",
+      "title": "The Union Inn Cowes Isle of Wight, Pub, Hotel and Restaurant Cowes IOW",
+      "url": "https://www.unioninncowes.co.uk/"
+    },
+    "location": {
+      "name": "The Union Inn",
+      "area": "The Union Inn",
+      "googlePlaceId": "ChIJtab8k1J7dEgRkYvBqtcy_bc",
+      "coordinates": {
+        "lat": 50.7646617,
+        "lng": -1.2986772
+      },
+      "postalAddress": {
+        "street": "Watch House Lane",
+        "town": "Cowes",
+        "postcode": "PO31 7QH",
+        "country": "United Kingdom"
+      }
+    },
+    "metadata": {
+      "source": "admin/union-inn-cowes",
+      "summary": "A welcoming pub, hotel, and restaurant in Cowes, Isle of Wight, ideal for yachting enthusiasts and holidaymakers.",
+      "tags": [
+        "pub",
+        "hotel",
+        "restaurant",
+        "Isle of Wight",
+        "Cowes",
+        "yachting",
+        "accommodation"
+      ],
+      "title": "The Union Inn Cowes Isle of Wight, Pub, Hotel and Restaurant Cowes IOW",
+      "type": "Venue",
+      "url": "https://www.unioninncowes.co.uk/"
+    },
+    "narrative": {
+      "summary": "A welcoming pub, hotel, and restaurant in Cowes, Isle of Wight, ideal for yachting enthusiasts and holidaymakers.",
+      "fullText": "The Union Inn is a perfect base for exploring the Isle of Wight, offering a vibrant atmosphere for both locals and visitors. With six beautiful rooms available, guests can enjoy a drink or stay for a week, making it a great spot for relaxation and socializing."
+    }
+  }
+]

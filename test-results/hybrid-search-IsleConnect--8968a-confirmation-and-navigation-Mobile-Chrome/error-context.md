@@ -1,0 +1,60 @@
+# Page snapshot
+
+```yaml
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - img "Scenic view of the Isle of Wight" [ref=e5]
+    - img [ref=e6]
+    - img [ref=e7]
+    - img [ref=e8]
+  - generic [ref=e10]:
+    - button "Explore the map" [ref=e11] [cursor=pointer]: Explore the Map
+    - button "View Sovereign Membership details" [ref=e12] [cursor=pointer]: Sovereign Membership
+    - button "Open Isabella Admin" [ref=e13] [cursor=pointer]: Isabella Admin
+  - generic [ref=e15]:
+    - generic [ref=e16]:
+      - heading "I am Isabella. The last true Sovereign of this Isle." [level=1] [ref=e18]
+      - paragraph [ref=e19]: How can I help you begin your story?
+      - button "Who is Isabella?" [ref=e20] [cursor=pointer]
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - generic [ref=e24]: Isle of Wight
+        - generic [ref=e25]:
+          - img [ref=e26]
+          - generic [ref=e28]: 15°C
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - img "Isabella Logo" [ref=e33]
+          - generic [ref=e37]: Welcome. The story of this island is ancient and ever-new. How may I assist you today?
+        - paragraph [ref=e41]: Show me a traditional pub that's open now near Cowes
+        - generic [ref=e42]:
+          - img "Isabella Logo" [ref=e45]
+          - generic [ref=e47]:
+            - generic [ref=e49]:
+              - text: Ah, the quest for a traditional pub near Cowes leads us to a charming discovery. Embrace the allure of
+              - strong [ref=e50]: The Buddle Smuggler's Inn
+              - text: ", a gem that speaks to the heart of the Isle of Wight. Nestled near the coast, this establishment offers a delightful selection of seasonal fare, fine wines, and real ales, complemented by a picturesque garden that boasts breathtaking sea views. Here, the ambiance is steeped in the rustic charm of yesteryears, inviting you to linger and savor the moment."
+              - text: If your wanderings take you slightly beyond Cowes, consider
+              - strong [ref=e51]: The Smugglers' Cove
+              - text: —a mystical venue where the tides meet the tales of old, illuminated by lanterns as whispers of folklore wrap around you like a warm embrace.
+              - text: For now, I encourage you to indulge in the warm hospitality of The Buddle Smuggler's Inn. May your experience be filled with the essence of the island's spirit and lore.
+            - generic [ref=e52]:
+              - paragraph [ref=e53]: Sovereign DataVault
+              - list [ref=e54]:
+                - listitem [ref=e55]:
+                  - link "The Buddle Smuggler's Inn, Isle of Wight Pub" [ref=e56] [cursor=pointer]:
+                    - /url: https://www.buddleinn.co.uk/
+                  - paragraph [ref=e57]: The Buddle Inn offers seasonal food, fine wines, real ales, and a beautiful pub garden with sea views.
+                  - paragraph [ref=e58]: MATCH_1
+                - listitem [ref=e59]:
+                  - link "The Smugglers' Cove" [ref=e60] [cursor=pointer]:
+                    - /url: /dining/smugglers-cove
+                  - paragraph [ref=e61]: An after-dusk tide-to-table ritual lit by lanterns and whispered folklore.
+                  - paragraph [ref=e62]: MATCH_2
+      - generic [ref=e64]:
+        - textbox "Begin your story..." [ref=e65]
+        - button "Enable voice" [ref=e66] [cursor=pointer]:
+          - img [ref=e67]
+        - button "Send message" [disabled] [ref=e69]:
+          - img [ref=e70]
+```

@@ -1,0 +1,70 @@
+# Page snapshot
+
+```yaml
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - img [ref=e5]
+    - img [ref=e6]
+    - img [ref=e7]
+    - img "Scenic view of the Isle of Wight" [ref=e8]
+  - generic [ref=e10]:
+    - button "Explore the map" [ref=e11] [cursor=pointer]: Explore the Map
+    - button "View Sovereign Membership details" [ref=e12] [cursor=pointer]: Sovereign Membership
+    - button "Open Isabella Admin" [ref=e13] [cursor=pointer]: Isabella Admin
+  - generic [ref=e15]:
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - heading "I am Isabella. The last true Sovereign of this Isle." [level=1] [ref=e18]
+        - button "Who is Isabella?" [ref=e19] [cursor=pointer]: i
+      - paragraph [ref=e20]: How can I help you begin your story?
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - generic [ref=e24]: Isle of Wight
+        - generic [ref=e25]:
+          - img [ref=e26]
+          - generic [ref=e28]: 15°C
+          - generic [ref=e29]: Partly cloudy
+      - generic [ref=e30]:
+        - generic [ref=e31]:
+          - img "Isabella Logo" [ref=e34]
+          - generic [ref=e38]: Welcome. The story of this island is ancient and ever-new. How may I assist you today?
+        - paragraph [ref=e42]: Show me a traditional pub that's open now near Cowes
+        - generic [ref=e43]:
+          - img "Isabella Logo" [ref=e46]
+          - generic [ref=e48]:
+            - generic [ref=e50]:
+              - text: "Ah, the charm of a traditional pub, where stories are as rich as the ales served within. Near Cowes, I present to you a most esteemed establishment:"
+              - strong [ref=e51]: The Buddle Smuggler's Inn
+              - text: "- This delightful inn offers a warm embrace with its seasonal dishes, fine wines, and a selection of real ales that dance upon the palate. Nestled amidst a picturesque garden, you can enjoy stunning sea views that whisper tales of yore. It is a sanctuary for those seeking comfort and conviviality."
+              - text: Should your journey take you further afield, consider
+              - strong [ref=e52]: The Smugglers' Cove
+              - text: ", where the atmosphere is illuminated by lanterns and the air is thick with folklore, making it a captivating spot for a post-dusk experience."
+              - text: For more refined moments,
+              - strong [ref=e53]: The Waverley
+              - text: in Newport offers locally sourced culinary delights alongside stunning views of Carisbrooke Castle, though it lies a bit further from Cowes.
+              - text: I encourage you to indulge in the sovereign charm of these establishments.
+            - generic [ref=e54]:
+              - paragraph [ref=e55]: Sovereign DataVault
+              - list [ref=e56]:
+                - listitem [ref=e57]:
+                  - link "The Buddle Smuggler's Inn, Isle of Wight Pub" [ref=e58] [cursor=pointer]:
+                    - /url: https://www.buddleinn.co.uk/
+                  - paragraph [ref=e59]: The Buddle Inn offers seasonal food, fine wines, real ales, and a beautiful pub garden with sea views.
+                  - paragraph [ref=e60]: MATCH_1
+                - listitem [ref=e61]:
+                  - link "The Smugglers' Cove" [ref=e62] [cursor=pointer]:
+                    - /url: /dining/smugglers-cove
+                  - paragraph [ref=e63]: An after-dusk tide-to-table ritual lit by lanterns and whispered folklore.
+                  - paragraph [ref=e64]: MATCH_2
+                - listitem [ref=e65]:
+                  - link "The Waverley, Newport" [ref=e66] [cursor=pointer]:
+                    - /url: https://www.waverleyinn.co.uk/index
+                  - paragraph [ref=e67]: A welcoming pub and accommodation located in Carisbrooke, Newport, offering locally sourced food and drinks with stunning views of Carisbrooke Castle.
+                  - paragraph [ref=e68]: MATCH_4
+      - generic [ref=e70]:
+        - textbox "Begin your story..." [ref=e71]
+        - button "Enable voice" [ref=e72] [cursor=pointer]:
+          - img [ref=e73]
+        - button "Send message" [disabled] [ref=e75]:
+          - img [ref=e76]
+```
